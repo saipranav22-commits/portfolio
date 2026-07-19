@@ -352,7 +352,7 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
                 <h3 style={{ fontSize: '15px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#fff', marginBottom: '24px' }}>
                   System Specifications
                 </h3>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
                   {floatingCardDetails.map((detail, idx) => (
                     <div key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.03)', paddingBottom: '12px' }}>
                       <span style={{ fontSize: '10.5px', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '4px' }}>
@@ -374,9 +374,9 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* PROJECT OVERVIEW */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Overview</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Project Overview</h2>
           </div>
@@ -408,9 +408,9 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* SYSTEM WORKFLOW */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section id="workflow" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="workflow" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Interactive Flow</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>System Workflow</h2>
           </div>
@@ -536,14 +536,14 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* SYSTEM ARCHITECTURE */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section id="architecture" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
+      <section id="architecture" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Architecture Documentation</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>System Architecture</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {architectureModules.map((mod, idx) => (
               <motion.div
                 key={idx}
@@ -700,14 +700,14 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* CORE FEATURES */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section id="features" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="features" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Capabilities</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Core Features</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {coreFeatures.map((feat, idx) => {
               const isOpen = expandedFeature === idx;
               return (
@@ -775,14 +775,14 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* ENGINEERING DECISIONS */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Design Decisions</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Engineering Decisions</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {engineeringDecisions.map((dec, idx) => (
               <motion.div
                 key={idx}
@@ -814,14 +814,14 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* ENGINEERING CHALLENGES */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Engineering Depth</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Engineering Challenges & Solutions</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {engineeringChallenges.map((ch, idx) => {
               const isOpen = expandedChallenge === idx;
               return (
@@ -877,14 +877,14 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* TECHNOLOGY STACK */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Technology</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Technology Stack</h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {techStack.map((cat, idx) => (
               <motion.div
                 key={idx}
@@ -916,9 +916,9 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* RESUME HIGHLIGHTS */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Interview Highlights</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Resume Highlights</h2>
           </div>
@@ -939,9 +939,9 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* FUTURE IMPROVEMENTS */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(24, 24, 27, 0.2)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Roadmap</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Future Improvements</h2>
           </div>
@@ -969,9 +969,9 @@ export function RFIDPackagingDetail({ project }: ProjectDetailProps) {
       {/* ═══════════════════════════════════════════════════ */}
       {/* GITHUB REPOSITORY */}
       {/* ═══════════════════════════════════════════════════ */}
-      <section style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.3) 0%, rgba(9, 9, 11, 0.8) 100%)' }}>
+      <section style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.3) 0%, rgba(9, 9, 11, 0.8) 100%)' }}>
         <div className="container" style={{ maxWidth: '800px', textAlign: 'center' }}>
-          <div className="card" style={{ padding: '40px', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'center' }}>
+          <div className="card" style={{ padding: '40px', display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'center' }}>
             <GitBranch size={40} style={{ color: '#f59e0b' }} />
             <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#fff', margin: 0 }}>RFID Returnable Packaging Monitoring System</h3>
             <p style={{ fontSize: '14px', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0, maxWidth: '500px' }}>

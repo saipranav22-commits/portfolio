@@ -2,10 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  GitBranch, Layers, ShieldCheck, Cpu, Lock, Film, ExternalLink,
-  ChevronRight, AlertCircle, CheckCircle2, Server, Eye, Play, PieChart
-} from 'lucide-react';
+import { GitBranch, Layers, Play, Shield, PieChart, Cpu, Lock, Quote } from 'lucide-react';
 import Link from 'next/link';
 
 interface CaseStudy {
@@ -13,14 +10,21 @@ interface CaseStudy {
   slug?: string;
   title: string;
   summary: string;
-  tags: string[];
+  techGroups: Record<string, string[]>;
+  meta: {
+    category: string;
+    arch: string;
+    stack: string;
+  };
+  highlights: string[];
+  archLabel: 'Enterprise Backend' | 'Modular Monolith' | 'IoT System' | 'Secure Authentication Platform';
   githubUrl: string;
-  archUrl: string;
   demoUrl: string;
-  icon: React.ReactNode;
+  demoButtonLabel: 'Demo Coming Soon' | 'Private Demo';
   color: string;
-  featured?: boolean;
-  badgeText: string;
+  badgeText: 'FLAGSHIP PROJECT' | 'Production Ready' | 'Completed' | 'Foundation Project';
+  screenshotUrl: string;
+  icon: React.ReactNode;
 }
 
 export function ProjectCaseStudies() {
@@ -29,56 +33,118 @@ export function ProjectCaseStudies() {
       id: 'CASE-01',
       slug: 'zero-trust-platform',
       title: 'AI-Powered Zero Trust Security Platform',
-      summary: 'A production-inspired security platform implementing Zero Trust Architecture, AI-assisted threat analysis using Gemini, and tamper-evident audit logging.',
-      tags: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL', 'Docker', 'Gemini AI', 'RAG'],
+      summary: 'Enterprise-grade Zero Trust security platform with AI-powered threat detection and secure authentication.',
+      techGroups: {
+        Backend: ['Spring Boot', 'JWT', 'PostgreSQL'],
+        Infrastructure: ['Docker', 'Redis'],
+        AI: ['Gemini']
+      },
+      meta: {
+        category: 'Security',
+        arch: 'Zero Trust',
+        stack: 'Spring Boot'
+      },
+      highlights: ['Zero Trust Architecture', 'AI Threat Detection', 'Immutable Logging'],
+      archLabel: 'Enterprise Backend',
       githubUrl: 'https://github.com/saipranav22-commits/zero-trust-platform',
-      archUrl: '/projects/zero-trust-platform#architecture',
       demoUrl: '',
-      icon: <ShieldCheck size={20} />,
+      demoButtonLabel: 'Private Demo',
       color: '#8b5cf6',
-      featured: true,
-      badgeText: 'Flagship Platform'
+      badgeText: 'FLAGSHIP PROJECT',
+      screenshotUrl: '/projects/zero-trust-thumbnail.webp',
+      icon: <Shield size={18} />
     },
     {
       id: 'CASE-02',
       slug: 'smart-expense-tracker',
       title: 'Smart Expense Tracker',
-      summary: 'A production-ready full-stack financial platform with intelligent budgeting, automated recurring transactions, and interactive dashboards.',
-      tags: ['Java 21', 'Spring Boot', 'React', 'PostgreSQL', 'Docker', 'JWT', 'Analytics'],
+      summary: 'Built a production-ready full-stack expense management application featuring budgeting, recurring expenses, and analytics dashboards.',
+      techGroups: {
+        Backend: ['Spring Boot', 'PostgreSQL', 'JWT'],
+        Infrastructure: ['Docker', 'Redis']
+      },
+      meta: {
+        category: 'Finance',
+        arch: 'MVC',
+        stack: 'Spring Boot'
+      },
+      highlights: ['REST APIs', 'JWT Session Handling', 'Analytical Heatmaps'],
+      archLabel: 'Modular Monolith',
       githubUrl: 'https://github.com/saipranav22-commits',
-      archUrl: '',
       demoUrl: '',
-      icon: <PieChart size={20} />,
+      demoButtonLabel: 'Demo Coming Soon',
       color: '#06b6d4',
-      badgeText: 'Full-Stack SaaS'
+      badgeText: 'Production Ready',
+      screenshotUrl: '/projects/expense-tracker-thumbnail.webp',
+      icon: <PieChart size={18} />
     },
     {
       id: 'CASE-03',
       slug: 'rfid-packaging',
       title: 'RFID Returnable Packaging Monitoring System',
-      summary: 'An IoT-enabled industrial asset tracking system integrating NodeMCU microcontrollers, RFID technology, MongoDB, and a React dashboard.',
-      tags: ['NodeMCU', 'IoT', 'RFID', 'MongoDB', 'React', 'REST APIs'],
+      summary: 'IoT-enabled RFID monitoring system that automates industrial asset tracking using embedded hardware, REST APIs, and a real-time React dashboard.',
+      techGroups: {
+        Backend: ['Node.js', 'REST APIs', 'MongoDB'],
+        Infrastructure: ['ESP8266', 'MFRC522']
+      },
+      meta: {
+        category: 'IoT',
+        arch: 'Client-Server',
+        stack: 'Node.js'
+      },
+      highlights: ['IoT Integration', 'Real-Time Socket Updates', 'Hardware Parsing'],
+      archLabel: 'IoT System',
       githubUrl: 'https://github.com/saipranav22-commits',
-      archUrl: '/projects/rfid-packaging',
       demoUrl: '',
-      icon: <Cpu size={20} />,
+      demoButtonLabel: 'Private Demo',
       color: '#f59e0b',
-      badgeText: 'IoT Monitoring'
+      badgeText: 'Completed',
+      screenshotUrl: '/projects/rfid-packaging-thumbnail.webp',
+      icon: <Cpu size={18} />
     },
     {
       id: 'CASE-04',
       slug: 'auth-system',
-      title: 'User Authentication System',
-      summary: 'A production-grade authentication API implementing Spring Security, stateless JWT verification, refresh token rotation, and RBAC.',
-      tags: ['Spring Security', 'JWT', 'BCrypt', 'Spring Boot', 'REST APIs'],
+      title: 'Secure User Authentication System',
+      summary: 'Implemented a secure authentication platform using Spring Security, JWT, refresh token rotation, email verification, and role-based access control.',
+      techGroups: {
+        Backend: ['Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL'],
+        Infrastructure: ['Docker']
+      },
+      meta: {
+        category: 'Security',
+        arch: 'Filters',
+        stack: 'Spring Boot'
+      },
+      highlights: ['Spring Security Filter Chain', 'Refresh Token Rotation', 'BCrypt Hashing'],
+      archLabel: 'Secure Authentication Platform',
       githubUrl: 'https://github.com/saipranav22-commits',
-      archUrl: '/projects/auth-system',
       demoUrl: '',
-      icon: <Lock size={20} />,
+      demoButtonLabel: 'Demo Coming Soon',
       color: '#10b981',
-      badgeText: 'Security Core'
+      badgeText: 'Foundation Project',
+      screenshotUrl: '/projects/auth-system-thumbnail.webp',
+      icon: <Lock size={18} />
     }
   ];
+
+  const getBadgeColor = (badge: string) => {
+    switch (badge) {
+      case 'FLAGSHIP PROJECT': return '#8b5cf6';
+      case 'Production Ready': return '#10b981';
+      case 'Completed': return '#3b82f6';
+      case 'Foundation Project': return '#71717a';
+      default: return '#71717a';
+    }
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+  };
 
   return (
     <section id="project-case-studies" className="section" style={{
@@ -91,201 +157,352 @@ export function ProjectCaseStudies() {
         
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
           style={{ marginBottom: '48px', textAlign: 'center' }}
         >
           <div style={{
             fontSize: '11px',
             fontWeight: 700,
-            color: '#8b5cf6',
+            color: 'var(--accent)',
             textTransform: 'uppercase',
             letterSpacing: '0.15em',
-            marginBottom: '12px',
+            marginBottom: '16px',
             fontFamily: 'var(--font-mono)'
           }}>
             Systems Showcase
           </div>
-          <h2 style={{ fontSize: '32px', fontWeight: 900, color: '#f4f4f5', marginBottom: '16px' }}>
-            Project Case Studies
+          <h2 style={{ fontSize: '32px', fontWeight: 900, color: 'var(--text)', marginBottom: '16px', letterSpacing: '-0.03em' }}>
+            Featured Projects
           </h2>
-          <p style={{ fontSize: '15px', color: '#71717a', maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
-            Explore technical case studies mapping system design goals, critical engineering constraints, and architectural resolutions.
+          <p style={{ fontSize: '15px', color: 'var(--text-muted)', maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
+            A collection of production-inspired systems demonstrating secure backend engineering, scalable architecture, and real-world software design.
           </p>
         </motion.div>
 
-        {/* Case Studies Layout */}
+        {/* Case Studies Layout Grid */}
         <div className="case-studies-container">
           {caseStudies.map((project, i) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
+              viewport={{ once: true, margin: '-20px' }}
+              transition={{ duration: 0.5, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              whileHover="hover"
+              onMouseMove={handleMouseMove}
               style={{
-                background: project.featured ? 'rgba(139, 92, 246, 0.03)' : 'rgba(24, 24, 27, 0.4)',
-                border: project.featured ? '1px solid rgba(139, 92, 246, 0.25)' : '1px solid rgba(255, 255, 255, 0.05)',
-                borderRadius: '20px',
+                background: 'rgba(20, 20, 23, 0.45)',
+                // Highlight the Flagship card top border with subtle purple glow
+                border: '1px solid rgba(255, 255, 255, 0.05)',
+                borderTop: project.badgeText === 'FLAGSHIP PROJECT' 
+                  ? '2px solid rgba(139, 92, 246, 0.65)' 
+                  : '1px solid rgba(255, 255, 255, 0.05)',
+                borderRadius: '16px',
                 overflow: 'hidden',
-                boxShadow: project.featured 
-                  ? '0 20px 40px rgba(139, 92, 246, 0.05), inset 0 1px 0 rgba(255,255,255,0.05)'
-                  : '0 20px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.02)',
+                position: 'relative',
                 display: 'flex',
                 flexDirection: 'column',
-                height: '100%'
+                height: '100%',
+                willChange: 'transform, border-color, box-shadow'
               }}
               className="case-study-card"
             >
-              {/* Top Banner Details */}
-              <div style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '20px 32px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
-                background: 'rgba(255, 255, 255, 0.01)'
-              }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{
-                    width: '32px',
-                    height: '32px',
-                    borderRadius: '6px',
-                    background: `${project.color}15`,
-                    border: `1px solid ${project.color}25`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color: project.color
-                  }}>
-                    {project.icon}
-                  </div>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a', fontFamily: 'var(--font-mono)' }}>
-                    {project.id}
-                  </span>
-                </div>
-                <span style={{
-                  fontSize: '9.5px',
-                  fontWeight: 700,
-                  color: project.color,
-                  background: `${project.color}15`,
-                  border: `1px solid ${project.color}25`,
-                  padding: '3px 10px',
-                  borderRadius: '4px',
-                  fontFamily: 'var(--font-mono)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.05em'
-                }}>
-                  {project.badgeText}
-                </span>
-              </div>
+              {/* Radial spotlight effect following mouse */}
+              <div className="card-glow" style={{
+                position: 'absolute',
+                inset: 0,
+                background: `radial-gradient(400px circle at var(--mouse-x, 0px) var(--mouse-y, 0px), ${project.color}12, transparent 60%)`,
+                opacity: 0,
+                transition: 'opacity 0.4s ease',
+                pointerEvents: 'none',
+                zIndex: 0
+              }} />
 
               {/* Main Content Layout */}
-              <div style={{ padding: '32px', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-                <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#fff', marginBottom: '12px' }}>
-                  {project.title}
-                </h3>
+              <div style={{ padding: '28px', display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'space-between', zIndex: 1, position: 'relative' }}>
+                <div>
+                  
+                  {/* Compact project screenshot area cover */}
+                  <div style={{
+                    position: 'relative',
+                    width: '100%',
+                    height: '180px',
+                    overflow: 'hidden',
+                    borderRadius: '12px',
+                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    background: 'var(--bg-secondary)',
+                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
+                    marginBottom: '18px'
+                  }} className="project-screenshot-area">
+                    {/* The image */}
+                    <img
+                      src={project.screenshotUrl}
+                      alt={`${project.title} Screenshot`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        transition: 'transform 250ms ease'
+                      }}
+                      className="project-screenshot-image"
+                      onError={(e) => {
+                        // Fallback to CSS pattern if image doesn't exist
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                    
+                    {/* Clean CSS fallback */}
+                    <div style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: `linear-gradient(135deg, ${project.color}12, rgba(9, 9, 11, 0.85))`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexDirection: 'column',
+                      gap: '8px'
+                    }}>
+                      <div style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '50%',
+                        background: 'rgba(255, 255, 255, 0.02)',
+                        border: '1px solid rgba(255, 255, 255, 0.06)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        color: project.color
+                      }}>
+                        {project.icon}
+                      </div>
+                      <span style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                        Screenshot Placeholder
+                      </span>
+                    </div>
 
-                <p style={{ fontSize: '13.5px', color: '#a1a1aa', lineHeight: 1.6, marginBottom: '24px', margin: '0 0 24px 0' }}>
-                  {project.summary}
-                </p>
+                    {/* Overlay on hover */}
+                    <div style={{
+                      position: 'absolute',
+                      inset: 0,
+                      background: 'rgba(9, 9, 11, 0.76)',
+                      backdropFilter: 'blur(3px)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      opacity: 0,
+                      transition: 'opacity 250ms ease',
+                      color: '#fff',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      fontFamily: 'var(--font-mono)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.06em'
+                    }} className="project-screenshot-overlay">
+                      View Case Study ↗
+                    </div>
+                  </div>
 
-                {/* Tech Tags & Bottom Action Footer */}
+                  {/* Top line with title and status badge */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', marginBottom: '8px' }}>
+                    <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text)', margin: 0, lineHeight: 1.35, letterSpacing: '-0.02em' }}>
+                      {project.title}
+                    </h3>
+                    
+                    {/* Animated Pulsing Status Badge */}
+                    <div style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      fontSize: '9px',
+                      fontWeight: 700,
+                      color: getBadgeColor(project.badgeText),
+                      background: `${getBadgeColor(project.badgeText)}10`,
+                      border: `1px solid ${getBadgeColor(project.badgeText)}20`,
+                      padding: '4px 10px',
+                      borderRadius: '99px',
+                      fontFamily: 'var(--font-mono)',
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.05em',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0
+                    }}>
+                      <span className="pulse-dot" style={{
+                        display: 'inline-block',
+                        width: '6px',
+                        height: '6px',
+                        borderRadius: '50%',
+                        marginRight: '6px',
+                        background: getBadgeColor(project.badgeText),
+                        boxShadow: `0 0 8px ${getBadgeColor(project.badgeText)}`
+                      }} />
+                      {project.badgeText}
+                    </div>
+                  </div>
+
+                  {/* Compact Metadata Row */}
+                  <div style={{
+                    display: 'flex',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                    fontSize: '10.5px',
+                    fontFamily: 'var(--font-mono)',
+                    color: 'var(--text-dim)',
+                    marginBottom: '14px'
+                  }}>
+                    <span>Category: {project.meta.category}</span>
+                    <span>•</span>
+                    <span>Arch: {project.meta.arch}</span>
+                    <span>•</span>
+                    <span>Stack: {project.meta.stack}</span>
+                  </div>
+
+                  {/* Description */}
+                  <p style={{ fontSize: '13.5px', color: 'var(--text-muted)', lineHeight: 1.55, margin: '0 0 16px 0' }}>
+                    {project.summary}
+                  </p>
+
+                  {/* Key Highlights Section */}
+                  <div style={{ marginBottom: '16px' }}>
+                    <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>
+                      Key Highlights
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {project.highlights.map((h) => (
+                        <span key={h} style={{ fontSize: '10px', color: 'var(--text-muted)', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)', padding: '2px 8px', borderRadius: '4px', fontWeight: 550 }}>
+                          ✓ {h}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Tech Groups & Bottom Action Footer */}
                 <div style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '20px',
-                  paddingTop: '20px',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.04)',
-                  marginTop: 'auto'
+                  gap: '16px',
+                  paddingTop: '16px',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.04)'
                 }}>
-                  {/* Tech Tags */}
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                    {project.tags.map((tag) => (
-                      <span key={tag} style={{
-                        fontSize: '11px',
-                        fontWeight: 600,
-                        color: '#a1a1aa',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        border: '1px solid rgba(255, 255, 255, 0.06)',
-                        padding: '4px 10px',
-                        borderRadius: '4px',
-                        fontFamily: 'var(--font-mono)'
-                      }}>
-                        {tag}
-                      </span>
+                  {/* Grouped Technologies */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    {Object.entries(project.techGroups).map(([groupName, groupTechs]) => (
+                      <div key={groupName} style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                        <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', width: '84px', flexShrink: 0 }}>
+                          {groupName}
+                        </span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                          {groupTechs.map((t) => (
+                            <span key={t} className="tech-chip" style={{
+                              fontSize: '10.5px',
+                              color: 'var(--text-muted)',
+                              background: 'rgba(255, 255, 255, 0.01)',
+                              border: '1px solid rgba(255, 255, 255, 0.04)',
+                              padding: '2px 8px',
+                              borderRadius: '4px',
+                              fontFamily: 'var(--font-mono)',
+                              transition: 'all 250ms ease'
+                            }}>
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     ))}
                   </div>
 
-                  {/* Actions */}
-                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '8px 16px',
-                      borderRadius: '6px',
-                      background: 'rgba(255, 255, 255, 0.03)',
-                      border: '1px solid rgba(255, 255, 255, 0.08)',
-                      color: '#e4e4e7',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      textDecoration: 'none'
-                    }}>
-                      <GitBranch size={13} /> GitHub Code
+                  {/* Architecture Label */}
+                  <div style={{
+                    fontSize: '11px',
+                    fontFamily: 'var(--font-mono)',
+                    color: 'var(--text-dim)',
+                    marginTop: '4px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}>
+                    <span style={{ fontWeight: 700 }}>Architecture:</span>
+                    <span style={{ color: 'var(--accent)' }}>{project.archLabel}</span>
+                  </div>
+
+                  {/* Actions (Moves upward 2px on hover) */}
+                  <motion.div 
+                    className="project-actions" 
+                    variants={{
+                      initial: { y: 2, opacity: 0.9 },
+                      hover: { y: 0, opacity: 1, transition: { duration: 0.25, ease: 'easeOut' } }
+                    }}
+                    style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '4px' }}
+                  >
+                    {/* Secondary: GitHub */}
+                    <a 
+                      href={project.githubUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="btn btn-secondary btn-premium-action" 
+                      style={{ flexGrow: 1, fontSize: '12px', padding: '0 10px', height: '38px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <GitBranch size={13} className="btn-icon-animate" style={{ marginRight: '6px' }} /> Code
                     </a>
 
+                    {/* Primary: Case Study */}
                     {project.slug ? (
-                      <Link href={`/projects/${project.slug}`} style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        padding: '8px 16px',
-                        borderRadius: '6px',
-                        background: 'linear-gradient(135deg, #2563eb, #1d4ed8)',
-                        color: '#fff',
-                        fontSize: '12.5px',
-                        fontWeight: 600,
-                        textDecoration: 'none'
-                      }}>
-                        <Layers size={13} /> Case Study
+                      <Link 
+                        href={`/projects/${project.slug}`} 
+                        className="btn btn-primary btn-premium-action" 
+                        style={{ flexGrow: 1.5, fontSize: '12px', padding: '0 10px', height: '38px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                      >
+                        <Layers size={13} className="btn-icon-animate" style={{ marginRight: '6px' }} /> Case Study
                       </Link>
                     ) : (
-                      <button disabled style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        padding: '8px 16px',
-                        borderRadius: '6px',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        border: '1px solid rgba(255, 255, 255, 0.04)',
-                        color: '#52525b',
-                        fontSize: '12.5px',
-                        fontWeight: 600,
-                        cursor: 'not-allowed'
-                      }}>
-                        <Layers size={13} /> Case Study
+                      <button 
+                        disabled 
+                        className="btn btn-primary btn-premium-action" 
+                        style={{ flexGrow: 1.5, fontSize: '12px', padding: '0 10px', height: '38px' }}
+                      >
+                        <Layers size={13} className="btn-icon-animate" style={{ marginRight: '6px' }} /> Case Study
                       </button>
                     )}
 
-                    <button disabled style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '8px 16px',
-                      borderRadius: '6px',
-                      background: 'rgba(255, 255, 255, 0.02)',
-                      border: '1px solid rgba(255, 255, 255, 0.04)',
-                      color: '#52525b',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      cursor: 'not-allowed'
-                    }}>
-                      <Play size={13} /> Live Demo Coming Soon
-                    </button>
-                  </div>
+                    {/* Outline: Live Demo Fallbacks */}
+                    {project.demoUrl ? (
+                      <a 
+                        href={project.demoUrl} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        className="btn btn-outline btn-premium-action" 
+                        style={{ flexGrow: 1, fontSize: '12px', padding: '0 10px', height: '38px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <Play size={13} className="btn-icon-animate" style={{ marginRight: '6px' }} /> Live
+                      </a>
+                    ) : (
+                      <button 
+                        disabled 
+                        className="btn btn-outline btn-premium-action" 
+                        style={{ 
+                          flexGrow: 1, 
+                          fontSize: '11px', 
+                          padding: '0 8px', 
+                          height: '38px', 
+                          display: 'inline-flex', 
+                          alignItems: 'center', 
+                          justifyContent: 'center',
+                          cursor: 'not-allowed',
+                          opacity: 0.5,
+                          background: 'transparent',
+                          border: '1px solid var(--border)'
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        {project.demoButtonLabel}
+                      </button>
+                    )}
+                  </motion.div>
 
                 </div>
 
@@ -295,16 +512,105 @@ export function ProjectCaseStudies() {
           ))}
         </div>
 
+        {/* Engineering Principle Quote Card at Bottom */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          style={{
+            marginTop: '40px',
+            padding: '24px 32px',
+            background: 'rgba(255, 255, 255, 0.01)',
+            border: '1px solid rgba(255, 255, 255, 0.03)',
+            borderLeft: '4px solid var(--accent)',
+            borderRadius: '12px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '6px',
+            textAlign: 'center'
+          }}
+        >
+          <div style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '2px' }}>
+            Engineering Principle
+          </div>
+          <p style={{ fontSize: '13.5px', fontStyle: 'italic', color: 'var(--text-muted)', margin: 0, lineHeight: 1.6, maxWidth: '640px' }}>
+            &ldquo;Good developers learn technologies. Great engineers understand why a technology is the right choice.&rdquo;
+          </p>
+        </motion.div>
+
       </div>
 
       <style>{`
         .case-studies-container {
           display: grid;
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, 1fr);
           grid-auto-rows: 1fr;
-          gap: 32px;
+          gap: 40px;
         }
+
+        .case-study-card {
+          transition: border-color 250ms, box-shadow 250ms, transform 250ms;
+        }
+
+        .case-study-card:hover {
+          transform: translateY(-6px) !important;
+          background: rgba(26, 26, 30, 0.5) !important;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .case-study-card:hover .project-screenshot-image {
+          transform: scale(1.04);
+        }
+
+        .case-study-card:hover .project-screenshot-overlay {
+          opacity: 1 !important;
+        }
+
+        .case-study-card:hover .card-glow {
+          opacity: 1 !important;
+        }
+
+        .case-study-card:hover .tech-chip {
+          border-color: rgba(255, 255, 255, 0.12) !important;
+          color: #ffffff !important;
+          background: rgba(255, 255, 255, 0.04) !important;
+        }
+
+        /* Pulsing Status dot keyframe */
+        @keyframes pulse-badge-dot {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.4; transform: scale(1.3); }
+        }
+        .pulse-dot {
+          animation: pulse-badge-dot 2.5s infinite ease-in-out;
+        }
+
+        /* Action buttons animations */
+        .btn-premium-action {
+          position: relative;
+          overflow: hidden;
+          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        
+        .btn-icon-animate {
+          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .btn-premium-action:hover:not(:disabled) .btn-icon-animate {
+          transform: translateY(-1px) scale(1.1);
+        }
+
         @media (max-width: 968px) {
+          .case-studies-container {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 24px !important;
+          }
+        }
+
+        @media (max-width: 640px) {
           .case-studies-container {
             grid-template-columns: 1fr !important;
             grid-auto-rows: auto !important;

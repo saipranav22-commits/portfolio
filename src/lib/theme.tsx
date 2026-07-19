@@ -1,18 +1,12 @@
 'use client';
 import { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'dark' | 'light' | 'amoled' | 'hacker';
-
 const ThemeContext = createContext<{
-  theme: Theme;
-  setTheme: (t: Theme) => void;
   recruiterMode: boolean;
   setRecruiterMode: (b: boolean) => void;
   interviewMode: boolean;
   setInterviewMode: (b: boolean) => void;
 }>({
-  theme: 'dark',
-  setTheme: () => {},
   recruiterMode: false,
   setRecruiterMode: () => {},
   interviewMode: false,
@@ -20,20 +14,12 @@ const ThemeContext = createContext<{
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
   const [recruiterMode, setRecruiterModeState] = useState<boolean>(false);
   const [interviewMode, setInterviewModeState] = useState<boolean>(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem('theme') as Theme | null;
-    if (saved) {
-      setTimeout(() => {
-        setThemeState(saved);
-        document.documentElement.setAttribute('data-theme', saved);
-      }, 0);
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
+    // Enforce dark theme as the single source of truth at HTML element level
+    document.documentElement.setAttribute('data-theme', 'dark');
 
     const savedRecruiter = localStorage.getItem('recruiterMode') === 'true';
     setRecruiterModeState(savedRecruiter);
@@ -41,12 +27,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const savedInterview = localStorage.getItem('interviewMode') === 'true';
     setInterviewModeState(savedInterview);
   }, []);
-
-  const apply = (t: Theme) => {
-    document.documentElement.setAttribute('data-theme', t);
-    setThemeState(t);
-    localStorage.setItem('theme', t);
-  };
 
   const applyRecruiter = (b: boolean) => {
     setRecruiterModeState(b);
@@ -62,8 +42,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{
-      theme,
-      setTheme: apply,
       recruiterMode,
       setRecruiterMode: applyRecruiter,
       interviewMode,

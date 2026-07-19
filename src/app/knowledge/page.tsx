@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import {
   Search, Bookmark, BookmarkCheck, Clock, BarChart2,
-  RefreshCw, X, Hash, ChevronRight, Layers,
+  RefreshCw, X, Layers,
 } from 'lucide-react';
 import {
   articles, CATEGORIES, FILTER_TABS,
@@ -13,7 +13,7 @@ import {
 
 /* ──────────────────────────────────────────────────
    UTILITY
-────────────────────────────────────────────────── */
+   ────────────────────────────────────────────────── */
 function useLocalStorage<T>(key: string, initial: T) {
   const [val, setVal] = useState<T>(initial);
   useEffect(() => {
@@ -30,17 +30,17 @@ function useLocalStorage<T>(key: string, initial: T) {
 }
 
 /* ──────────────────────────────────────────────────
-   STATUS BADGE
-────────────────────────────────────────────────── */
-const statusMeta: Record<Article['status'], { label: string; color: string }> = {
-  published:   { label: 'Published',   color: '#10b981' },
-  'in-progress': { label: 'In Progress', color: '#f59e0b' },
-  draft:       { label: 'Draft',       color: '#71717a' },
+   STATUS BADGES
+   ────────────────────────────────────────────────── */
+const statusMeta: Record<Article['status'], { label: string; color: string; bg: string; border: string }> = {
+  published:   { label: 'PUBLISHED',   color: '#10b981', bg: 'rgba(16, 185, 129, 0.08)', border: 'rgba(16, 185, 129, 0.15)' },
+  'in-progress': { label: 'IN PROGRESS', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.08)', border: 'rgba(245, 158, 11, 0.15)' },
+  draft:       { label: 'DRAFT',       color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.08)', border: 'rgba(148, 163, 184, 0.15)' },
 };
 
 /* ──────────────────────────────────────────────────
    ARTICLE CARD
-────────────────────────────────────────────────── */
+   ────────────────────────────────────────────────── */
 function ArticleCard({
   article, bookmarks, onToggleBookmark,
 }: {
@@ -50,6 +50,138 @@ function ArticleCard({
 }) {
   const isBookmarked = bookmarks.includes(article.id);
   const sm = statusMeta[article.status];
+  const isClickable = article.slug === 'jwt-authentication' || article.slug === 'spring-security';
+
+  const CardBody = (
+    <div
+      className="card"
+      style={{
+        padding: '20px 22px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px',
+        cursor: isClickable ? 'pointer' : 'default',
+        position: 'relative',
+        opacity: isClickable ? 1 : 0.82,
+        height: '100%',
+        transition: 'transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+      }}
+    >
+      {/* Top row: category + status + bookmark */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <span style={{
+            fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em',
+            textTransform: 'uppercase', color: 'var(--accent)',
+            fontFamily: 'var(--font-mono)',
+          }}>
+            {article.category}
+          </span>
+          <span style={{
+            width: '3px', height: '3px', borderRadius: '50%',
+            background: 'var(--text-dim)', display: 'inline-block',
+          }} />
+          <span style={{
+            fontSize: '9px',
+            fontWeight: 700,
+            padding: '2px 8px',
+            borderRadius: '4px',
+            background: sm.bg,
+            border: `1px solid ${sm.border}`,
+            color: sm.color,
+            fontFamily: 'var(--font-mono)',
+            letterSpacing: '0.05em'
+          }}>
+            {sm.label}
+          </span>
+        </div>
+        <button
+          id={`bookmark-${article.id}`}
+          onClick={(e) => { e.preventDefault(); onToggleBookmark(article.id); }}
+          style={{
+            background: 'none', border: 'none', cursor: 'pointer',
+            color: isBookmarked ? '#f59e0b' : 'var(--text-dim)',
+            padding: '0', display: 'flex', flexShrink: 0,
+            transition: 'color 0.15s',
+          }}
+          title={isBookmarked ? 'Remove from saved articles' : 'Save article'}
+          aria-label={isBookmarked ? 'Remove from saved articles' : 'Save article'}
+        >
+          {isBookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+        </button>
+      </div>
+
+      {/* Title */}
+      <h3 style={{
+        fontSize: '15px', fontWeight: 700, color: 'var(--text)',
+        lineHeight: 1.35, letterSpacing: '-0.01em',
+        marginTop: 0, marginBottom: 0
+      }}>
+        {article.title}
+      </h3>
+
+      {/* Excerpt */}
+      <p className="card-excerpt" style={{
+        fontSize: '12.5px', color: 'var(--text-muted)',
+        lineHeight: 1.65, margin: 0,
+      }}>
+        {article.excerpt}
+      </p>
+
+      {/* Tags */}
+      <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: 'auto' }}>
+        {article.tags.slice(0, 3).map(tag => (
+          <span key={tag} style={{
+            fontSize: '10px', fontWeight: 600,
+            color: 'var(--text-dim)',
+            background: 'var(--bg-secondary)',
+            border: '1px solid var(--border)',
+            padding: '2px 8px', borderRadius: '4px',
+            fontFamily: 'var(--font-mono)',
+          }}>
+            #{tag}
+          </span>
+        ))}
+      </div>
+
+      {/* Footer: reading time + difficulty + last updated */}
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: '14px',
+        paddingTop: '10px', borderTop: '1px solid var(--border)',
+        marginTop: '8px'
+      }}>
+        {isClickable ? (
+          <>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-dim)' }}>
+              <Clock size={11} /> {article.readingTime} min read
+            </span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px' }}>
+              <BarChart2 size={11} style={{ color: difficultyColor[article.difficulty] }} />
+              <span style={{ color: difficultyColor[article.difficulty], fontWeight: 650, fontFamily: 'var(--font-mono)', fontSize: '10px' }}>
+                {article.difficulty}
+              </span>
+            </span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-dim)', marginLeft: 'auto' }}>
+              <RefreshCw size={10} />
+              {new Date(article.lastUpdated).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+            </span>
+          </>
+        ) : (
+          <>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px' }}>
+              <BarChart2 size={11} style={{ color: difficultyColor[article.difficulty] }} />
+              <span style={{ color: difficultyColor[article.difficulty], fontWeight: 650, fontFamily: 'var(--font-mono)', fontSize: '10px' }}>
+                {article.difficulty}
+              </span>
+            </span>
+            <span style={{ fontSize: '11px', color: 'var(--text-dim)', marginLeft: 'auto', fontFamily: 'var(--font-mono)' }}>
+              Draft Note
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+  );
 
   return (
     <motion.div
@@ -58,270 +190,41 @@ function ArticleCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.18 }}
+      style={{ height: '100%' }}
     >
-      <Link href={`/knowledge/${article.slug}`} style={{ textDecoration: 'none', display: 'block' }}>
-        <div
-          className="card"
-          style={{
-            padding: '20px 22px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-            cursor: 'pointer',
-            position: 'relative',
-          }}
-        >
-          {/* Top row: category + bookmark */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{
-                fontSize: '10px', fontWeight: 700, letterSpacing: '0.08em',
-                textTransform: 'uppercase', color: 'var(--accent)',
-                fontFamily: 'var(--font-mono)',
-              }}>
-                {article.category}
-              </span>
-              <span style={{
-                width: '3px', height: '3px', borderRadius: '50%',
-                background: 'var(--text-dim)', display: 'inline-block',
-              }} />
-              <span style={{
-                fontSize: '10px', fontWeight: 700,
-                color: sm.color,
-                fontFamily: 'var(--font-mono)',
-              }}>
-                {sm.label}
-              </span>
-            </div>
-            <button
-              id={`bookmark-${article.id}`}
-              onClick={(e) => { e.preventDefault(); onToggleBookmark(article.id); }}
-              style={{
-                background: 'none', border: 'none', cursor: 'pointer',
-                color: isBookmarked ? '#f59e0b' : 'var(--text-dim)',
-                padding: '0', display: 'flex', flexShrink: 0,
-                transition: 'color 0.15s',
-              }}
-              title={isBookmarked ? 'Remove bookmark' : 'Bookmark'}
-            >
-              {isBookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
-            </button>
-          </div>
-
-          {/* Title */}
-          <h3 style={{
-            fontSize: '15px', fontWeight: 700, color: 'var(--text)',
-            lineHeight: 1.35, letterSpacing: '-0.01em',
-          }}>
-            {article.title}
-          </h3>
-
-          {/* Excerpt */}
-          <p style={{
-            fontSize: '12.5px', color: 'var(--text-muted)',
-            lineHeight: 1.65, margin: 0,
-          }}>
-            {article.excerpt}
-          </p>
-
-          {/* Tags */}
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            {article.tags.slice(0, 3).map(tag => (
-              <span key={tag} style={{
-                fontSize: '10px', fontWeight: 600,
-                color: 'var(--text-dim)',
-                background: 'var(--bg-secondary)',
-                border: '1px solid var(--border)',
-                padding: '2px 8px', borderRadius: '4px',
-                fontFamily: 'var(--font-mono)',
-              }}>
-                #{tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Footer: reading time + difficulty + last updated */}
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: '14px',
-            paddingTop: '4px', borderTop: '1px solid var(--border)',
-          }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-dim)' }}>
-              <Clock size={11} /> {article.readingTime} min read
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px' }}>
-              <BarChart2 size={11} style={{ color: difficultyColor[article.difficulty] }} />
-              <span style={{ color: difficultyColor[article.difficulty], fontWeight: 600, fontFamily: 'var(--font-mono)', fontSize: '10px' }}>
-                {article.difficulty}
-              </span>
-            </span>
-            <span style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-dim)', marginLeft: 'auto' }}>
-              <RefreshCw size={10} />
-              {new Date(article.lastUpdated).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' })}
-            </span>
-          </div>
-        </div>
-      </Link>
+      {isClickable ? (
+        <Link href={`/knowledge/${article.slug}`} style={{ textDecoration: 'none', display: 'block', height: '100%' }}>
+          {CardBody}
+        </Link>
+      ) : (
+        CardBody
+      )}
     </motion.div>
   );
 }
 
 /* ──────────────────────────────────────────────────
-   SEARCH MODAL
-────────────────────────────────────────────────── */
-function SearchModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [query, setQuery] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (open) { setQuery(''); setTimeout(() => inputRef.current?.focus(), 50); }
-  }, [open]);
-
-  const results = query.trim().length > 1
-    ? articles.filter(a =>
-        a.title.toLowerCase().includes(query.toLowerCase()) ||
-        a.category.toLowerCase().includes(query.toLowerCase()) ||
-        a.tags.some(t => t.toLowerCase().includes(query.toLowerCase()))
-      ).slice(0, 8)
-    : [];
-
-  if (!open) return null;
-  return (
-    <div
-      style={{
-        position: 'fixed', inset: 0, zIndex: 2000,
-        background: 'rgba(9,9,11,0.7)', backdropFilter: 'blur(6px)',
-        display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
-        paddingTop: '12vh',
-      }}
-      onClick={onClose}
-    >
-      <div
-        style={{
-          width: '100%', maxWidth: '580px', margin: '0 24px',
-          background: 'var(--bg-card)', border: '1px solid var(--border-strong)',
-          borderRadius: '12px', overflow: 'hidden',
-          boxShadow: '0 24px 48px rgba(0,0,0,0.3)',
-        }}
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Search input */}
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: '12px',
-          padding: '16px 20px', borderBottom: '1px solid var(--border)',
-        }}>
-          <Search size={16} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
-          <input
-            ref={inputRef}
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            placeholder="Search engineering notes..."
-            style={{
-              flex: 1, background: 'none', border: 'none', outline: 'none',
-              color: 'var(--text)', fontSize: '15px', fontFamily: 'inherit',
-            }}
-          />
-          {query && (
-            <button onClick={() => setQuery('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-dim)', display: 'flex' }}>
-              <X size={14} />
-            </button>
-          )}
-          <kbd style={{
-            fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)',
-            border: '1px solid var(--border-strong)', borderRadius: '4px',
-            padding: '2px 6px', background: 'var(--bg-secondary)',
-          }}>ESC</kbd>
-        </div>
-
-        {/* Results */}
-        <div style={{ maxHeight: '380px', overflowY: 'auto' }}>
-          {results.length > 0 ? (
-            results.map(a => (
-              <Link
-                key={a.id}
-                href={`/knowledge/${a.slug}`}
-                onClick={onClose}
-                style={{ textDecoration: 'none', display: 'block' }}
-              >
-                <div style={{
-                  padding: '14px 20px', display: 'flex', alignItems: 'center',
-                  justifyContent: 'space-between', gap: '12px',
-                  borderBottom: '1px solid var(--border)',
-                  transition: 'background 0.1s',
-                }}
-                  onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-secondary)')}
-                  onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
-                >
-                  <div>
-                    <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text)', marginBottom: '2px' }}>
-                      {a.title}
-                    </div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)' }}>
-                      {a.category} · {a.readingTime} min
-                    </div>
-                  </div>
-                  <ChevronRight size={14} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
-                </div>
-              </Link>
-            ))
-          ) : query.trim().length > 1 ? (
-            <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-dim)', fontSize: '13px' }}>
-              No results for "{query}"
-            </div>
-          ) : (
-            <div style={{ padding: '24px 20px' }}>
-              <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '12px', fontFamily: 'var(--font-mono)' }}>
-                Recent Categories
-              </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {['Authentication', 'Backend', 'Database', 'Security', 'Kafka', 'System Design'].map(cat => (
-                  <span key={cat} onClick={() => setQuery(cat)} style={{
-                    fontSize: '11px', fontWeight: 600, padding: '4px 10px',
-                    borderRadius: '20px', border: '1px solid var(--border)',
-                    color: 'var(--text-muted)', cursor: 'pointer',
-                    fontFamily: 'var(--font-mono)',
-                    transition: 'border-color 0.15s',
-                  }}>
-                    {cat}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <div style={{
-          padding: '10px 20px', borderTop: '1px solid var(--border)',
-          display: 'flex', gap: '16px',
-        }}>
-          {[['↑↓', 'Navigate'], ['↵', 'Open'], ['ESC', 'Close']].map(([key, label]) => (
-            <span key={key} style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: 'var(--text-dim)' }}>
-              <kbd style={{ fontFamily: 'var(--font-mono)', border: '1px solid var(--border-strong)', borderRadius: '4px', padding: '1px 5px', fontSize: '10px', background: 'var(--bg-secondary)' }}>{key}</kbd>
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ──────────────────────────────────────────────────
    MAIN PAGE
-────────────────────────────────────────────────── */
+   ────────────────────────────────────────────────── */
 export default function KnowledgePage() {
   const [activeCategory, setActiveCategory] = useState('all');
-  const [activeFilter, setActiveFilter] = useState('All');
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [bookmarks, setBookmarks] = useLocalStorage<string[]>('kb-bookmarks', []);
+  const [visibleCount, setVisibleCount] = useState(12);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
-  /* Ctrl+K shortcut */
+  /* Reset pagination limit on filter updates */
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [activeCategory, searchQuery]);
+
+  /* Ctrl+K / Cmd+K listener to focus global search */
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault(); setSearchOpen(true);
+        e.preventDefault();
+        searchInputRef.current?.focus();
       }
-      if (e.key === 'Escape') setSearchOpen(false);
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -332,140 +235,318 @@ export default function KnowledgePage() {
       ? bookmarks.filter(b => b !== id)
       : [...bookmarks, id]);
 
-  /* Filter logic */
-  const filtered = articles.filter(a => {
+  /* Calculate dynamic counts from the dataset */
+  const getCategoryCount = (catId: string) => {
+    if (catId === 'all') return articles.length;
+    if (catId === 'bookmarks') return bookmarks.length;
+    
+    if (catId === 'security') {
+      return articles.filter(a => a.category === 'Security' || a.category === 'Authentication').length;
+    }
+    
+    const mappedCategory = 
+      catId === 'interview' ? 'Interview' : 
+      catId === 'distributed-systems' ? 'Distributed Systems' : 
+      catId === 'system-design' ? 'System Design' : 
+      catId === 'authentication' ? 'Authentication' :
+      catId === 'backend' ? 'Backend' :
+      catId === 'database' ? 'Database' :
+      catId === 'devops' ? 'DevOps' :
+      catId === 'ai' ? 'AI' : '';
+      
+    return articles.filter(a => a.category === mappedCategory).length;
+  };
+
+  const getTabCount = (tabName: string) => {
+    if (tabName === 'All') return articles.length;
+    
+    if (tabName === 'Security') {
+      return articles.filter(a => a.category === 'Security' || a.category === 'Authentication').length;
+    }
+    
+    const mappedCategory = 
+      tabName === 'Interview Notes' ? 'Interview' : 
+      tabName === 'Distributed Systems' ? 'Distributed Systems' : 
+      tabName;
+      
+    return articles.filter(a => a.category === mappedCategory).length;
+  };
+
+  /* Unified Active Tab Helpers */
+  const isTabActive = (tabLabel: string) => {
+    if (tabLabel === 'All') return activeCategory === 'all';
+    if (tabLabel === 'Backend') return activeCategory === 'backend';
+    if (tabLabel === 'Security') return activeCategory === 'security' || activeCategory === 'authentication';
+    if (tabLabel === 'Database') return activeCategory === 'database';
+    if (tabLabel === 'DevOps') return activeCategory === 'devops';
+    if (tabLabel === 'Distributed Systems') return activeCategory === 'distributed-systems';
+    if (tabLabel === 'AI') return activeCategory === 'ai';
+    if (tabLabel === 'System Design') return activeCategory === 'system-design';
+    if (tabLabel === 'Interview Notes') return activeCategory === 'interview';
+    return false;
+  };
+
+  const handleTabClick = (tabLabel: string) => {
+    if (tabLabel === 'All') setActiveCategory('all');
+    else if (tabLabel === 'Backend') setActiveCategory('backend');
+    else if (tabLabel === 'Security') setActiveCategory('security');
+    else if (tabLabel === 'Database') setActiveCategory('database');
+    else if (tabLabel === 'DevOps') setActiveCategory('devops');
+    else if (tabLabel === 'Distributed Systems') setActiveCategory('distributed-systems');
+    else if (tabLabel === 'AI') setActiveCategory('ai');
+    else if (tabLabel === 'System Design') setActiveCategory('system-design');
+    else if (tabLabel === 'Interview Notes') setActiveCategory('interview');
+  };
+
+  /* Dynamic sorting order: Published -> In Progress -> Draft, then Date Descending */
+  const sortedArticles = [...articles].sort((a, b) => {
+    const statusPriority = { published: 1, 'in-progress': 2, draft: 3 };
+    const priA = statusPriority[a.status];
+    const priB = statusPriority[b.status];
+    
+    if (priA !== priB) {
+      return priA - priB;
+    }
+    
+    return new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime();
+  });
+
+  /* Filter Logic */
+  const filtered = sortedArticles.filter(a => {
     const catMatch =
       activeCategory === 'all'      ? true :
       activeCategory === 'bookmarks'? bookmarks.includes(a.id) :
+      activeCategory === 'security' ? (a.category === 'Security' || a.category === 'Authentication') :
       a.category.toLowerCase().replace(/\s+/g, '-') === activeCategory;
-
-    const tabMatch =
-      activeFilter === 'All'               ? true :
-      activeFilter === 'Interview Notes'   ? a.category === 'Interview' :
-      activeFilter === 'Distributed Systems' ? a.category === 'Distributed Systems' :
-      a.category === activeFilter;
 
     const searchMatch = searchQuery.trim().length < 2
       ? true
       : a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        a.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        a.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
         a.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
 
-    return catMatch && tabMatch && searchMatch;
+    return catMatch && searchMatch;
   });
+
+  const visibleArticles = filtered.slice(0, visibleCount);
 
   return (
     <>
-      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
-
       <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingTop: '64px' }}>
+        <style>{`
+          .sticky-tabs {
+            position: sticky;
+            top: 64px;
+            z-index: 90;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+          }
+
+          .horizontal-scroll-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 10px 0;
+            white-space: nowrap;
+          }
+
+          .horizontal-scroll-tabs::-webkit-scrollbar {
+            display: none;
+          }
+
+          .category-tab {
+            padding: 8px 16px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+            background: transparent;
+            color: var(--text-dim);
+            position: relative;
+            transition: color 0.15s ease;
+          }
+
+          .category-tab:hover {
+            color: var(--text);
+          }
+
+          .category-tab.active {
+            color: var(--accent);
+            font-weight: 600;
+          }
+
+          .category-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 99px;
+          }
+
+          .sticky-sidebar {
+            position: sticky;
+            top: 132px;
+            height: calc(100vh - 152px);
+            overflow-y: auto;
+            width: 190px;
+            flex-shrink: 0;
+          }
+
+          .card-excerpt {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+
+          .article-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+          }
+
+          .search-input-container:focus-within {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 3px var(--accent-glow) !important;
+          }
+
+          @media (max-width: 1100px) {
+            .hidden-sidebar {
+              display: none !important;
+            }
+            .article-list-container {
+              max-width: 900px !important;
+              margin: 0 auto;
+            }
+          }
+
+          @media (max-width: 900px) {
+            .article-grid {
+              grid-template-columns: repeat(2, 1fr);
+            }
+          }
+
+          @media (max-width: 768px) {
+            .hidden-mobile {
+              display: none !important;
+            }
+            .article-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+        `}</style>
 
         {/* ── Hero ─────────────────────────────── */}
         <div style={{
           borderBottom: '1px solid var(--border)',
           padding: '56px 0 40px',
         }}>
-          <div className="container" style={{ maxWidth: '1200px' }}>
-            <div style={{ marginBottom: '8px' }}>
-              <span style={{
-                fontSize: '10px', fontWeight: 700, letterSpacing: '0.12em',
-                textTransform: 'uppercase', color: 'var(--accent)',
-                fontFamily: 'var(--font-mono)',
+          <div className="container" style={{ maxWidth: '1200px', padding: '0 1.5rem' }}>
+            <div style={{ maxWidth: '700px' }}>
+              <div style={{ marginBottom: '8px' }}>
+                <span style={{
+                  fontSize: '10px', fontWeight: 700, letterSpacing: '0.12em',
+                  textTransform: 'uppercase', color: 'var(--accent)',
+                  fontFamily: 'var(--font-mono)',
+                }}>
+                  SAIOS · KNOWLEDGE HUB
+                </span>
+              </div>
+              <h1 style={{
+                fontSize: 'clamp(2rem, 5vw, 3.2rem)',
+                fontWeight: 800, color: 'var(--text)',
+                letterSpacing: '-0.03em', lineHeight: 1.1,
+                marginBottom: '16px',
               }}>
-                SAIOS · Knowledge Hub
-              </span>
-            </div>
-            <h1 style={{
-              fontSize: 'clamp(2rem, 5vw, 3.2rem)',
-              fontWeight: 800, color: 'var(--text)',
-              letterSpacing: '-0.03em', lineHeight: 1.1,
-              marginBottom: '16px',
-            }}>
-              Knowledge Hub
-            </h1>
-            <p style={{
-              fontSize: '15px', color: 'var(--text-muted)',
-              lineHeight: 1.75, maxWidth: '600px', marginBottom: '32px',
-            }}>
-              A collection of engineering notes, architecture concepts, backend development practices,
-              security concepts, and software engineering learnings documented throughout my journey.
-            </p>
+                Knowledge Hub
+              </h1>
+              <p style={{
+                fontSize: '15px', color: 'var(--text-muted)',
+                lineHeight: 1.75, marginBottom: '32px',
+              }}>
+                Engineering notes on backend development, databases, security, distributed systems, DevOps, system design, and concepts I am actively learning and applying.
+              </p>
 
-            {/* Search bar */}
-            <button
-              id="kb-search-trigger"
-              onClick={() => setSearchOpen(true)}
-              style={{
+              {/* Primary Global Search bar */}
+              <div style={{
                 display: 'flex', alignItems: 'center', gap: '12px',
                 width: '100%', maxWidth: '480px',
                 padding: '12px 16px',
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border-strong)',
                 borderRadius: '8px',
-                cursor: 'pointer', textAlign: 'left',
-                transition: 'border-color 0.15s, box-shadow 0.15s',
+                transition: 'all 0.15s ease',
               }}
-              onMouseEnter={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--accent)';
-                (e.currentTarget as HTMLElement).style.boxShadow = '0 0 0 3px var(--accent-glow)';
-              }}
-              onMouseLeave={e => {
-                (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-strong)';
-                (e.currentTarget as HTMLElement).style.boxShadow = 'none';
-              }}
-            >
-              <Search size={15} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
-              <span style={{ flex: 1, fontSize: '13px', color: 'var(--text-dim)' }}>
-                Search engineering notes...
-              </span>
-              <kbd style={{
-                fontSize: '10px', fontFamily: 'var(--font-mono)',
-                color: 'var(--text-dim)', border: '1px solid var(--border-strong)',
-                borderRadius: '4px', padding: '2px 7px',
-                background: 'var(--bg-secondary)',
-              }}>
-                Ctrl K
-              </kbd>
-            </button>
+                className="search-input-container"
+              >
+                <Search size={15} style={{ color: 'var(--text-dim)', flexShrink: 0 }} />
+                <input
+                  ref={searchInputRef}
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Search engineering notes..."
+                  aria-label="Search engineering notes"
+                  style={{
+                    flex: 1, background: 'none', border: 'none', outline: 'none',
+                    color: 'var(--text)', fontSize: '13px', fontFamily: 'inherit',
+                  }}
+                />
+                {searchQuery && (
+                  <button
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-dim)', display: 'flex' }}
+                  >
+                    <X size={14} />
+                  </button>
+                )}
+                <kbd style={{
+                  fontSize: '10px', fontFamily: 'var(--font-mono)',
+                  color: 'var(--text-dim)', border: '1px solid var(--border-strong)',
+                  borderRadius: '4px', padding: '2px 7px',
+                  background: 'var(--bg-secondary)',
+                }}>
+                  Ctrl K
+                </kbd>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* ── Filter Tabs ──────────────────────── */}
-        <div style={{ borderBottom: '1px solid var(--border)', background: 'var(--bg)', position: 'sticky', top: '64px', zIndex: 100 }}>
-          <div className="container" style={{ maxWidth: '1200px' }}>
-            <div style={{ display: 'flex', gap: '2px', overflowX: 'auto', padding: '8px 0', whiteSpace: 'nowrap' }}>
-              {FILTER_TABS.map(tab => (
-                <button
-                  key={tab}
-                  onClick={() => { setActiveFilter(tab); setActiveCategory('all'); }}
-                  style={{
-                    padding: '6px 14px', border: 'none',
-                    fontSize: '12.5px', fontWeight: 600, cursor: 'pointer',
-                    fontFamily: 'inherit',
-                    background: activeFilter === tab ? 'var(--bg-secondary)' : 'transparent',
-                    color: activeFilter === tab ? 'var(--text)' : 'var(--text-dim)',
-                    borderBottom: activeFilter === tab ? '2px solid var(--accent)' : '2px solid transparent',
-                    borderRadius: activeFilter === tab ? '6px 6px 0 0' : '6px',
-                    transition: 'all 0.15s',
-                  }}
-                >
-                  {tab}
-                </button>
-              ))}
+        {/* ── Sticky Filter Tabs ────────────────── */}
+        <div className="sticky-tabs">
+          <div className="container" style={{ maxWidth: '1200px', padding: '0 1.5rem' }}>
+            <div className="horizontal-scroll-tabs">
+              {FILTER_TABS.map(tab => {
+                const isActive = isTabActive(tab);
+                const count = getTabCount(tab);
+                return (
+                  <button
+                    key={tab}
+                    onClick={() => handleTabClick(tab)}
+                    className={`category-tab ${isActive ? 'active' : ''}`}
+                  >
+                    {tab} <span style={{ fontSize: '10.5px', opacity: 0.6, fontFamily: 'var(--font-mono)', marginLeft: '3px' }}>({count})</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
 
         {/* ── Main layout: sidebar + content ── */}
-        <div className="container" style={{ maxWidth: '1200px', display: 'flex', gap: '32px', paddingTop: '36px', paddingBottom: '80px' }}>
+        <div className="container" style={{ maxWidth: '1200px', display: 'flex', gap: '32px', paddingTop: '36px', paddingBottom: '80px', paddingLeft: '1.5rem', paddingRight: '1.5rem' }}>
 
-          {/* Left Sidebar */}
-          <aside style={{
-            width: '220px', flexShrink: 0,
-            position: 'sticky', top: '128px',
-            height: 'calc(100vh - 148px)',
-            overflowY: 'auto',
-          }} className="hidden-mobile">
-
+          {/* Left Sidebar (Desktop only) */}
+          <aside className="sticky-sidebar hidden-sidebar">
             {/* Categories */}
             <div style={{ marginBottom: '28px' }}>
               <div style={{
@@ -476,31 +557,35 @@ export default function KnowledgePage() {
                 Categories
               </div>
               <nav style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                {CATEGORIES.filter(c => c.id !== 'bookmarks').map(cat => (
-                  <button
-                    key={cat.id}
-                    onClick={() => { setActiveCategory(cat.id); setActiveFilter('All'); }}
-                    style={{
-                      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                      textAlign: 'left', border: 'none', cursor: 'pointer', padding: '7px 10px',
-                      borderRadius: '6px', fontSize: '12.5px', fontFamily: 'inherit',
-                      fontWeight: activeCategory === cat.id ? 700 : 500,
-                      color: activeCategory === cat.id ? 'var(--text)' : 'var(--text-muted)',
-                      background: activeCategory === cat.id ? 'var(--bg-secondary)' : 'transparent',
-                      borderLeft: activeCategory === cat.id ? '2px solid var(--accent)' : '2px solid transparent',
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    <span>{cat.label}</span>
-                    <span style={{
-                      fontSize: '10px', fontWeight: 600,
-                      color: activeCategory === cat.id ? 'var(--accent)' : 'var(--text-dim)',
-                      fontFamily: 'var(--font-mono)',
-                    }}>
-                      {cat.count}
-                    </span>
-                  </button>
-                ))}
+                {CATEGORIES.filter(c => c.id !== 'bookmarks').map(cat => {
+                  const isActive = activeCategory === cat.id;
+                  const count = getCategoryCount(cat.id);
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => setActiveCategory(cat.id)}
+                      style={{
+                        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                        textAlign: 'left', border: 'none', cursor: 'pointer', padding: '7px 10px',
+                        borderRadius: '6px', fontSize: '12.5px', fontFamily: 'inherit',
+                        fontWeight: isActive ? 700 : 500,
+                        color: isActive ? 'var(--text)' : 'var(--text-muted)',
+                        background: isActive ? 'var(--bg-secondary)' : 'transparent',
+                        borderLeft: isActive ? '2px solid var(--accent)' : '2px solid transparent',
+                        transition: 'all 0.15s',
+                      }}
+                    >
+                      <span>{cat.label}</span>
+                      <span style={{
+                        fontSize: '10px', fontWeight: 650,
+                        color: isActive ? 'var(--accent)' : 'var(--text-dim)',
+                        fontFamily: 'var(--font-mono)',
+                      }}>
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
               </nav>
             </div>
 
@@ -514,7 +599,7 @@ export default function KnowledgePage() {
                 Bookmarks
               </div>
               <button
-                onClick={() => { setActiveCategory('bookmarks'); setActiveFilter('All'); }}
+                onClick={() => setActiveCategory('bookmarks')}
                 style={{
                   display: 'flex', alignItems: 'center', gap: '8px',
                   width: '100%', textAlign: 'left', border: 'none', cursor: 'pointer',
@@ -541,64 +626,55 @@ export default function KnowledgePage() {
           </aside>
 
           {/* Main Content */}
-          <main style={{ flex: 1, minWidth: 0 }}>
-
-            {/* Inline search + count */}
+          <main className="article-list-container" style={{ flex: 1, minWidth: 0 }}>
+            {/* Count & Search status header */}
             <div style={{
-              display: 'flex', alignItems: 'center', gap: '12px',
-              marginBottom: '20px', flexWrap: 'wrap',
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+              marginBottom: '20px', fontSize: '12.5px', color: 'var(--text-dim)',
+              fontFamily: 'var(--font-mono)'
             }}>
-              <div style={{
-                flex: 1, minWidth: '200px',
-                display: 'flex', alignItems: 'center', gap: '8px',
-                padding: '8px 12px',
-                background: 'var(--bg-card)', border: '1px solid var(--border)',
-                borderRadius: '6px',
-              }}>
-                <Search size={13} style={{ color: 'var(--text-dim)' }} />
-                <input
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  placeholder="Filter articles..."
-                  style={{
-                    flex: 1, background: 'none', border: 'none', outline: 'none',
-                    color: 'var(--text)', fontSize: '13px', fontFamily: 'inherit',
-                  }}
-                />
-                {searchQuery && (
-                  <button onClick={() => setSearchQuery('')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-dim)', display: 'flex' }}>
-                    <X size={12} />
-                  </button>
-                )}
-              </div>
-              <span style={{ fontSize: '12px', color: 'var(--text-dim)', whiteSpace: 'nowrap', fontFamily: 'var(--font-mono)' }}>
-                {filtered.length} {filtered.length === 1 ? 'note' : 'notes'}
+              <span>
+                {activeCategory === 'bookmarks' ? 'Saved Articles' : 'Engineering Notes'}
+              </span>
+              <span>
+                {filtered.length} {searchQuery.trim().length >= 2 ? (filtered.length === 1 ? 'result' : 'results') : (filtered.length === 1 ? 'note' : 'notes')}
               </span>
             </div>
 
             {/* Article grid */}
             <AnimatePresence mode="wait">
-              {filtered.length > 0 ? (
-                <motion.div
-                  key={`${activeCategory}-${activeFilter}-${searchQuery}`}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                    gap: '14px',
-                  }}
-                >
-                  {filtered.map(article => (
-                    <ArticleCard
-                      key={article.id}
-                      article={article}
-                      bookmarks={bookmarks}
-                      onToggleBookmark={toggleBookmark}
-                    />
-                  ))}
-                </motion.div>
+              {visibleArticles.length > 0 ? (
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <motion.div
+                    key={`${activeCategory}-${searchQuery}-${visibleCount}`}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="article-grid"
+                  >
+                    {visibleArticles.map(article => (
+                      <ArticleCard
+                        key={article.id}
+                        article={article}
+                        bookmarks={bookmarks}
+                        onToggleBookmark={toggleBookmark}
+                      />
+                    ))}
+                  </motion.div>
+
+                  {/* Load More Button */}
+                  {filtered.length > visibleCount && (
+                    <div style={{ display: 'flex', justifyContent: 'center', marginTop: '36px' }}>
+                      <button
+                        onClick={() => setVisibleCount(prev => prev + 12)}
+                        className="btn-case"
+                        style={{ padding: '10px 24px', fontSize: '13px' }}
+                      >
+                        Load More Notes
+                      </button>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -610,19 +686,26 @@ export default function KnowledgePage() {
                   }}
                 >
                   <Layers size={32} style={{ color: 'var(--text-dim)', marginBottom: '12px' }} />
-                  <p style={{ fontSize: '14px', color: 'var(--text-dim)' }}>No notes match your search.</p>
+                  <h3 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text)', marginBottom: '6px' }}>
+                    No engineering notes found.
+                  </h3>
+                  <p style={{ fontSize: '13px', color: 'var(--text-dim)', marginBottom: '16px' }}>
+                    Try another keyword or category.
+                  </p>
+                  <button
+                    onClick={() => { setSearchQuery(''); setActiveCategory('all'); }}
+                    className="btn-case"
+                    style={{ padding: '8px 16px', fontSize: '12px' }}
+                  >
+                    Clear Filters
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
           </main>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 768px) {
-          .hidden-mobile { display: none !important; }
-        }
-      `}</style>
     </>
   );
 }
+

@@ -26,6 +26,8 @@ export interface Project {
   status: "online" | "building" | "maintenance";
   featured: boolean;
   tech: string[];
+  inDevelopment?: string[];
+  planned?: string[];
   tags: string[];
   heroColor: string;
   problemStatement: string;
@@ -50,7 +52,9 @@ export const projects: Project[] = [
     tagline: "A next-generation data protection platform implementing zero-trust principles and machine learning threat detection",
     status: "building",
     featured: true,
-    tech: ["Java", "Spring Boot", "Spring Security", "Docker", "AWS", "Redis", "Kafka", "Machine Learning"],
+    tech: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "Docker", "Docker Compose"],
+    inDevelopment: ["Apache Kafka — Live Auditing", "Redis — Token Blacklist", "Gemini AI — Incident Copilot"],
+    planned: ["AWS Deployment"],
     tags: ["Backend", "Security", "AI/ML"],
     heroColor: "from-blue-600 to-indigo-900",
     problemStatement: "Traditional network-perimeter security models fail once an adversary bypasses the firewall. Data protection requires a Zero Trust posture where every data access request is authenticated, authorized, and continuously monitored.",
@@ -90,7 +94,9 @@ export const projects: Project[] = [
     tagline: "A production-ready personal finance platform with intelligent budgeting, automated recurring transactions, and interactive analytics.",
     status: "online",
     featured: true,
-    tech: ["Java 21", "Spring Boot", "Spring Security", "React", "TypeScript", "PostgreSQL", "JPA", "Hibernate", "REST APIs", "Maven", "Docker"],
+    tech: ["Java 21", "Spring Boot", "Spring Security", "React", "PostgreSQL", "REST APIs", "Docker", "JPA / Hibernate", "Maven"],
+    inDevelopment: [],
+    planned: ["Bank Integration", "AI Expense Categorization"],
     tags: ["Backend", "Full Stack", "Finance", "REST API", "Spring Boot", "PostgreSQL", "React", "Docker", "JWT", "Analytics"],
     heroColor: "from-emerald-600 to-teal-900",
     problemStatement: "Personal finance apps are either too complex or too simple. I wanted a developer-built tool that shows spending patterns with real analytics, not just bar charts.",
@@ -130,7 +136,9 @@ export const projects: Project[] = [
     tagline: "A production-inspired authentication platform implementing Spring Security, JWT Authentication, Refresh Token Rotation, Email Verification, and RBAC.",
     status: "online",
     featured: true,
-    tech: ["Java 21", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "JWT", "BCrypt", "Maven", "PostgreSQL", "JavaMail", "REST APIs", "Validation", "DTO Pattern"],
+    tech: ["Java 21", "Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "JWT", "BCrypt", "PostgreSQL", "JavaMail", "REST APIs", "Validation", "DTO Pattern"],
+    inDevelopment: [],
+    planned: ["Redis Token Revocation", "Multi-Factor Authentication (MFA)", "OAuth2 Social Login"],
     tags: ["Spring Security", "JWT", "BCrypt", "Spring Boot", "REST APIs"],
     heroColor: "from-violet-600 to-indigo-900",
     problemStatement: "Many beginner applications implement authentication using insecure practices such as plain-text passwords, server-side sessions, or missing authorization controls. These implementations are difficult to scale and expose applications to unnecessary security risks.",
@@ -170,7 +178,9 @@ export const projects: Project[] = [
     tagline: "An IoT-enabled industrial asset tracking platform that automates the monitoring of returnable packaging boxes using RFID technology, wireless communication, REST APIs, and real-time web dashboards.",
     status: "online",
     featured: false,
-    tech: ["React", "Node.js", "Express", "MongoDB", "ESP8266", "MFRC522", "RFID", "Socket.IO", "REST APIs", "Arduino IDE"],
+    tech: ["React", "REST APIs", "Node.js", "Express", "MongoDB", "ESP8266", "MFRC522", "RFID", "Socket.IO", "Arduino IDE"],
+    inDevelopment: [],
+    planned: ["AWS IoT Core Integration", "MQTT Protocol Support"],
     tags: ["IoT", "Full Stack", "Embedded", "RFID", "Node.js", "React", "MongoDB"],
     heroColor: "from-amber-500 to-orange-900",
     problemStatement: "Industries that rely on returnable packaging often struggle to monitor how many times each box has been used. Manual tracking leads to inaccurate records, delayed updates, increased operational costs, and difficulty identifying boxes that have reached their maximum usage limit.",

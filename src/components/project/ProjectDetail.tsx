@@ -2700,7 +2700,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="project-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" style={{
                 display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '9px 18px',
                 borderRadius: 'var(--radius)', background: 'var(--accent)', color: '#fff',

@@ -31,19 +31,7 @@ export function ResumeCTA() {
 
             <button
               disabled
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '12px 24px',
-                borderRadius: 'var(--radius)',
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid var(--border)',
-                color: 'var(--text-muted)',
-                cursor: 'not-allowed',
-                fontWeight: 600,
-                fontSize: '14px',
-              }}
+              className="btn"
             >
               <Download size={15} /> Resume Coming Soon
             </button>

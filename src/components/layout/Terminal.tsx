@@ -27,7 +27,7 @@ const COMMANDS: Record<string, () => string[]> = {
   ],
   about: () => [
     `Name: ${profile.fullName}`,
-    `Role: Backend Engineer`,
+    `Role: Software Engineer`,
     `Location: ${profile.location}`,
     `Mission: ${profile.currentMission}`,
     `Focus: ${profile.focusAreas.join(', ')}`,
@@ -44,7 +44,7 @@ const COMMANDS: Record<string, () => string[]> = {
   ],
   github: () => { window.open(profile.socials.github, '_blank'); return ['Opening GitHub...']; },
   leetcode: () => { window.open(profile.socials.leetcode, '_blank'); return ['Opening LeetCode...']; },
-  whoami: () => ['A backend engineer obsessed with building systems that scale. Currently open to opportunities.'],
+  whoami: () => ['A software engineer specializing in scalable backend systems. Currently open to opportunities.'],
 };
 
 export function Terminal() {

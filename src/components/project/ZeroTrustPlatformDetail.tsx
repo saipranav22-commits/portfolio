@@ -339,7 +339,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 2: Project Overview */}
-      <section style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#3b82f6', marginBottom: '12px' }}>
@@ -353,7 +353,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px' }}>
             {overviewConcepts.map((item, idx) => (
               <motion.div
                 key={idx}
@@ -391,7 +391,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 3: Technology Stack */}
-      <section style={{ padding: '100px 0', background: 'rgba(9, 9, 11, 0.5)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', background: 'rgba(9, 9, 11, 0.5)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#8b5cf6', marginBottom: '12px' }}>
@@ -405,7 +405,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px' }}>
             {techStack.map((stack, idx) => (
               <motion.div
                 key={idx}
@@ -447,9 +447,9 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 4: Architecture */}
-      <section id="architecture" style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section id="architecture" style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#10b981', marginBottom: '12px' }}>
               System Blueprint
             </h2>
@@ -465,7 +465,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '20px'
+            gap: '24px'
           }}>
             {[
               {
@@ -1046,7 +1046,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
                     </div>
 
                     {/* Right Panel: Text specifications */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                       <div>
                         <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a', textTransform: 'uppercase', fontFamily: 'var(--font-mono)', display: 'block', marginBottom: '6px' }}>
                           Engineering Explanation
@@ -1114,11 +1114,11 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 4B: GitHub Intelligence */}
-      <section id="github-intelligence" style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section id="github-intelligence" style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           
           {/* Section Header */}
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#8b5cf6', marginBottom: '12px' }}>
               Development Telemetry
             </h2>
@@ -1171,8 +1171,9 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
                     <h4 style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: 0 }}>
                       Sai Pranav
                     </h4>
+
                     <span style={{ fontSize: '11px', color: '#a1a1aa', fontFamily: 'var(--font-mono)' }}>
-                      Backend Software Engineer
+                      Software Engineer
                     </span>
                   </div>
                 </div>
@@ -1397,7 +1398,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '20px'
+            gap: '24px'
           }}>
             {[
               {
@@ -1536,11 +1537,11 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 4C: Engineering Impact */}
-      <section id="engineering-impact" style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section id="engineering-impact" style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           
           {/* Section Header */}
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#10b981', marginBottom: '12px' }}>
               Outcome Metrics
             </h2>
@@ -1555,7 +1556,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
           {/* Cards Grid */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '24px',
             marginBottom: '48px'
           }}>
@@ -1607,7 +1608,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
                   padding: '28px',
                   backdropFilter: 'blur(8px)',
                   display: 'flex',
-                  gap: '20px',
+                  gap: '24px',
                   alignItems: 'start'
                 }}
               >
@@ -1670,8 +1671,9 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
                 lineHeight: 1.6,
                 margin: 0,
                 maxWidth: '720px'
+
               }}>
-                To become a backend software engineer capable of building secure, scalable and AI-powered enterprise software that solves real-world problems.
+                To become a software engineer capable of building secure, scalable and AI-powered enterprise software that solves real-world problems.
               </p>
             </div>
           </motion.div>
@@ -1680,11 +1682,11 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 4D: Backend API Explorer */}
-      <section id="api-explorer" style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section id="api-explorer" style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           
           {/* Section Header */}
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#3b82f6', marginBottom: '12px' }}>
               Interface Specs
             </h2>
@@ -2104,7 +2106,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
                             }} className="api-expanded-grid">
                               
                               {/* Specifications */}
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                                 <div>
                                   <span style={{ fontSize: '10px', color: '#71717a', textTransform: 'uppercase', fontWeight: 700, fontFamily: 'var(--font-mono)', display: 'block', marginBottom: '6px' }}>
                                     Description
@@ -2202,7 +2204,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 5: Application Screenshots */}
-      <section style={{ padding: '100px 0', background: 'rgba(9, 9, 11, 0.3)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', background: 'rgba(9, 9, 11, 0.3)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '48px' }} className="sect-header">
             <div>
@@ -2218,7 +2220,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px' }}>
             {screenshots.map((s) => (
               <div
                 key={s.id}
@@ -2368,7 +2370,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </AnimatePresence>
 
       {/* SECTION 6: Engineering Challenges */}
-      <section style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1000px' }}>
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#10b981', marginBottom: '12px' }}>
@@ -2429,7 +2431,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 7: Key Features */}
-      <section style={{ padding: '100px 0', background: 'rgba(9, 9, 11, 0.4)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', background: 'rgba(9, 9, 11, 0.4)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           <div style={{ textAlign: 'center', marginBottom: '60px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#8b5cf6', marginBottom: '12px' }}>
@@ -2470,7 +2472,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 8: Resume Worthy Highlights */}
-      <section style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '900px' }}>
           <div style={{ textAlign: 'center', marginBottom: '48px' }}>
             <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#3b82f6', marginBottom: '12px' }}>
@@ -2516,7 +2518,7 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
       </section>
 
       {/* SECTION 9: GitHub */}
-      <section style={{ padding: '100px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      <section style={{ padding: '96px 0', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1000px' }}>
           <div style={{
             background: 'linear-gradient(135deg, #18181b 0%, #09090b 100%)',

@@ -17,21 +17,20 @@ export interface Article {
 export interface Category {
   id: string;
   label: string;
-  count: number;
 }
 
 export const CATEGORIES: Category[] = [
-  { id: 'all',                 label: 'All',                count: 47 },
-  { id: 'authentication',      label: 'Authentication',     count: 5  },
-  { id: 'backend',             label: 'Backend',            count: 7  },
-  { id: 'database',            label: 'Database',           count: 5  },
-  { id: 'security',            label: 'Security',           count: 6  },
-  { id: 'distributed-systems', label: 'Distributed Systems',count: 4  },
-  { id: 'devops',              label: 'DevOps',             count: 4  },
-  { id: 'ai',                  label: 'AI',                 count: 4  },
-  { id: 'system-design',       label: 'System Design',      count: 4  },
-  { id: 'interview',           label: 'Interview Notes',    count: 5  },
-  { id: 'bookmarks',           label: 'Bookmarks',          count: 0  },
+  { id: 'all',                 label: 'All' },
+  { id: 'authentication',      label: 'Authentication' },
+  { id: 'backend',             label: 'Backend' },
+  { id: 'database',            label: 'Database' },
+  { id: 'security',            label: 'Security' },
+  { id: 'distributed-systems', label: 'Distributed Systems' },
+  { id: 'devops',              label: 'DevOps' },
+  { id: 'ai',                  label: 'AI' },
+  { id: 'system-design',       label: 'System Design' },
+  { id: 'interview',           label: 'Interview Notes' },
+  { id: 'bookmarks',           label: 'Bookmarks' },
 ];
 
 export const FILTER_TABS = [

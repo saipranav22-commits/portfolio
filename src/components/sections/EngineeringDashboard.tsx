@@ -3,49 +3,49 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Code2, Layers, Award, GitBranch, Shield, Cpu, Terminal, Activity,
-  Star, Quote, Heart, BookOpen
+  Code2, Layers, Award, GitBranch, Shield, Cpu, Terminal, Activity, Quote
 } from 'lucide-react';
 
 export function EngineeringDashboard() {
   const stats = [
     {
-      title: 'LeetCode',
+      title: 'LEETCODE',
       value: '400+',
       label: 'Problems Solved',
-      icon: <Code2 size={16} className="text-orange-400" />
+      icon: <Code2 size={16} style={{ color: 'var(--text-muted)' }} className="icon-wrapper" />
     },
     {
-      title: 'Projects',
+      title: 'PROJECTS',
       value: '4',
-      label: 'Production-Level Projects',
-      icon: <Layers size={16} className="text-blue-400" />
+      label: 'Production-Ready Projects',
+      icon: <Layers size={16} style={{ color: 'var(--text-muted)' }} className="icon-wrapper" />
     },
     {
-      title: 'Certifications',
+      title: 'CERTIFICATIONS',
       value: '3',
       label: 'NPTEL Certifications',
-      icon: <Award size={16} className="text-emerald-400" />
+      icon: <Award size={16} style={{ color: 'var(--text-muted)' }} className="icon-wrapper" />
     },
     {
-      title: 'GitHub',
-      value: 'Portfolio',
-      label: 'Growing Open Source Portfolio',
-      icon: <GitBranch size={16} className="text-purple-400" />
+      title: 'GITHUB',
+      value: 'Open Source',
+      label: 'Zero Trust Security Platform',
+      subLabel: 'Growing engineering portfolio',
+      icon: <GitBranch size={16} style={{ color: 'var(--text-muted)' }} className="icon-wrapper" />
     }
   ];
 
   const skillLevels = [
-    { name: 'Java', level: 'Expert', color: '#8b5cf6' },
-    { name: 'Spring Boot', level: 'Advanced', color: '#3b82f6' },
-    { name: 'Spring Security', level: 'Advanced', color: '#3b82f6' },
-    { name: 'REST APIs', level: 'Advanced', color: '#3b82f6' },
-    { name: 'PostgreSQL', level: 'Advanced', color: '#3b82f6' },
-    { name: 'React', level: 'Intermediate', color: '#10b981' },
-    { name: 'Docker', level: 'Intermediate', color: '#10b981' },
-    { name: 'System Design', level: 'Learning', color: '#71717a' },
-    { name: 'Kubernetes', level: 'Learning', color: '#71717a' },
-    { name: 'AWS', level: 'Learning', color: '#71717a' }
+    { name: 'Java', level: 'Proficient', color: '#a78bfa' }, // Lavender/Muted Violet
+    { name: 'Spring Boot', level: 'Advanced', color: '#60a5fa' }, // Muted Blue
+    { name: 'Spring Security', level: 'Advanced', color: '#60a5fa' },
+    { name: 'REST APIs', level: 'Advanced', color: '#60a5fa' },
+    { name: 'PostgreSQL', level: 'Advanced', color: '#60a5fa' },
+    { name: 'React', level: 'Intermediate', color: '#34d399' }, // Muted Green
+    { name: 'Docker', level: 'Intermediate', color: '#34d399' },
+    { name: 'System Design', level: 'Learning', color: '#a1a1aa' }, // Muted Grey
+    { name: 'Kubernetes', level: 'Learning', color: '#a1a1aa' },
+    { name: 'AWS', level: 'Learning', color: '#a1a1aa' }
   ];
 
   const focusAreas = [
@@ -60,7 +60,9 @@ export function EngineeringDashboard() {
   return (
     <section id="engineering-dashboard" className="section" style={{
       borderTop: '1px solid rgba(255, 255, 255, 0.05)',
-      background: 'linear-gradient(180deg, #09090b 0%, rgba(9,9,11,0.96) 100%)',
+      // Subtle engineering grid blueprint texture
+      background: 'radial-gradient(circle at 20% 35%, rgba(37, 99, 235, 0.03) 0%, transparent 60%), linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px)',
+      backgroundSize: '100% 100%, 28px 28px, 28px 28px',
       position: 'relative'
     }}>
       <div className="container" style={{ maxWidth: '1200px' }}>
@@ -76,7 +78,7 @@ export function EngineeringDashboard() {
           <div style={{
             fontSize: '11px',
             fontWeight: 700,
-            color: '#3b82f6',
+            color: 'var(--accent)',
             textTransform: 'uppercase',
             letterSpacing: '0.15em',
             marginBottom: '8px',
@@ -87,11 +89,11 @@ export function EngineeringDashboard() {
           }}>
             <Activity size={12} className="animate-pulse" /> Telemetry & Skills Matrix
           </div>
-          <h2 style={{ fontSize: '28px', fontWeight: 800, color: '#f4f4f5', marginBottom: '8px' }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 800, color: 'var(--text)', marginBottom: '8px' }}>
             Engineering Dashboard
           </h2>
-          <p style={{ fontSize: '14px', color: '#71717a', margin: 0, maxWidth: '640px', lineHeight: 1.5 }}>
-            A real-time snapshot of my software engineering journey, technical expertise, and continuous learning.
+          <p style={{ fontSize: '14px', color: 'var(--text-muted)', margin: 0, maxWidth: '640px', lineHeight: 1.5 }}>
+            A real-time snapshot of my technical growth, projects, and engineering journey.
           </p>
         </motion.div>
 
@@ -104,31 +106,64 @@ export function EngineeringDashboard() {
         }} className="top-layout-grid">
           
           {/* Left Panel: Profile */}
-          <div style={{
-            background: 'rgba(24, 24, 27, 0.4)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
-            borderRadius: '16px',
-            padding: '28px',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between'
-          }}>
+          <motion.div
+            whileHover={{
+              y: -3,
+              borderColor: 'rgba(255, 255, 255, 0.12)',
+              boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45)'
+            }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="dashboard-card"
+            style={{
+              background: 'rgba(24, 24, 27, 0.45)',
+              border: '1px solid rgba(255, 255, 255, 0.05)',
+              borderRadius: '16px',
+              padding: '24px',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              height: '100%'
+            }}
+          >
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                <Shield size={14} className="text-blue-400" />
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+                <Shield size={14} className="icon-wrapper" style={{ color: 'var(--text-dim)' }} />
+                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>
                   Engineering Profile
                 </span>
               </div>
-              <p style={{ fontSize: '13.5px', color: '#e4e4e7', fontWeight: 500, lineHeight: 1.7, margin: 0 }}>
+              <p style={{ fontSize: '13.5px', color: 'var(--text)', fontWeight: 550, lineHeight: 1.6, margin: 0 }}>
                 Backend-focused Software Engineer passionate about building secure, scalable and production-ready applications.
               </p>
-              <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.7, marginTop: '16px', margin: '16px 0 0 0' }}>
-                Currently focused on enterprise backend development using Java, Spring Boot, PostgreSQL and AI-powered systems while continuously strengthening Data Structures & Algorithms and System Design.
+              <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6, marginTop: '12px', margin: '12px 0 0 0' }}>
+                Currently focused on enterprise backend development using Java, Spring Boot, PostgreSQL and AI-powered systems while continuously strengthening Data Structures & Algorithms.
               </p>
             </div>
-          </div>
+
+            {/* Compact Core Stack Subsection */}
+            <div style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+              <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', fontFamily: 'var(--font-mono)', marginBottom: '8px', letterSpacing: '0.05em' }}>
+                Core Stack
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {['Java 21', 'Spring Boot', 'Spring Security', 'REST APIs', 'PostgreSQL', 'Docker', 'Git'].map((stackItem) => (
+                  <span key={stackItem} style={{
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    color: 'var(--text-muted)',
+                    background: 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    padding: '2px 8px',
+                    borderRadius: '4px',
+                    fontFamily: 'var(--font-mono)'
+                  }}>
+                    {stackItem}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
 
           {/* Right Panel: Stats Grid & Focus */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -136,68 +171,90 @@ export function EngineeringDashboard() {
             <div style={{
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
-              gap: '16px'
+              gap: '16px',
+              height: '100%'
             }}>
               {stats.map((stat, i) => (
-                <div
+                <motion.div
                   key={i}
+                  whileHover={{
+                    y: -3,
+                    borderColor: 'rgba(255, 255, 255, 0.12)',
+                    boxShadow: '0 12px 24px rgba(0, 0, 0, 0.45)'
+                  }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
+                  className="dashboard-card"
                   style={{
-                    background: 'rgba(24, 24, 27, 0.4)',
+                    background: 'rgba(24, 24, 27, 0.45)',
                     border: '1px solid rgba(255, 255, 255, 0.05)',
                     borderRadius: '12px',
-                    padding: '20px',
+                    padding: '18px',
                     backdropFilter: 'blur(8px)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    minHeight: '100px'
+                    minHeight: '108px'
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '10px', fontWeight: 700, color: '#71717a', fontFamily: 'var(--font-mono)' }}>
+                    <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>
                       {stat.title}
                     </span>
                     {stat.icon}
                   </div>
-                  <div style={{ marginTop: '10px' }}>
-                    <div style={{ fontSize: '20px', fontWeight: 950, color: '#fff', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ marginTop: '8px' }}>
+                    <div style={{ fontSize: '18px', fontWeight: 950, color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>
                       {stat.value}
                     </div>
-                    <div style={{ fontSize: '11px', color: '#a1a1aa', marginTop: '1px' }}>
+                    <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px', fontWeight: 550 }}>
                       {stat.label}
                     </div>
+                    {stat.subLabel && (
+                      <div style={{ fontSize: '9px', color: 'var(--text-dim)', marginTop: '4px', fontFamily: 'var(--font-mono)' }}>
+                        {stat.subLabel}
+                      </div>
+                    )}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
 
             {/* Current Focus Panel */}
-            <div style={{
-              background: 'rgba(24, 24, 27, 0.4)',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
-              borderRadius: '12px',
-              padding: '16px 20px',
-              backdropFilter: 'blur(8px)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px'
-            }} className="focus-panel">
+            <motion.div
+              whileHover={{
+                y: -3,
+                borderColor: 'rgba(255, 255, 255, 0.12)',
+                boxShadow: '0 12px 24px rgba(0, 0, 0, 0.45)'
+              }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className="dashboard-card focus-panel"
+              style={{
+                background: 'rgba(24, 24, 27, 0.45)',
+                border: '1px solid rgba(255, 255, 255, 0.05)',
+                borderRadius: '12px',
+                padding: '14px 20px',
+                backdropFilter: 'blur(8px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '16px'
+              }}
+            >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Cpu size={13} className="text-zinc-500" />
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
+                <Cpu size={13} className="icon-wrapper" style={{ color: 'var(--text-dim)' }} />
+                <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Current Focus:
                 </span>
               </div>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                 {focusAreas.map((focus) => (
                   <span key={focus} style={{
-                    fontSize: '11px',
+                    fontSize: '10px',
                     fontWeight: 600,
-                    color: '#e4e4e7',
+                    color: 'var(--text)',
                     background: 'rgba(255, 255, 255, 0.02)',
                     border: '1px solid rgba(255, 255, 255, 0.04)',
-                    padding: '4px 10px',
+                    padding: '3px 8px',
                     borderRadius: '4px',
                     fontFamily: 'var(--font-mono)'
                   }}>
@@ -205,7 +262,7 @@ export function EngineeringDashboard() {
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
 
         </div>
@@ -214,127 +271,174 @@ export function EngineeringDashboard() {
         <div style={{
           display: 'grid',
           gridTemplateColumns: '1fr 380px',
-          gap: '24px',
+          gap: '20px',
           marginBottom: '24px'
         }} className="middle-layout-grid">
           
           {/* Left Panel: Skills Levels */}
-          <div style={{
-            background: 'rgba(24, 24, 27, 0.4)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
-            borderRadius: '16px',
-            padding: '24px',
-            backdropFilter: 'blur(8px)'
-          }}>
-            <h3 style={{
-              fontSize: '11px',
-              fontWeight: 700,
-              color: '#71717a',
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              marginBottom: '16px',
-              fontFamily: 'var(--font-mono)'
-            }}>
-              Engineering Skills
-            </h3>
+          <motion.div
+            whileHover={{
+              y: -3,
+              borderColor: 'rgba(255, 255, 255, 0.12)',
+              boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45)'
+            }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="dashboard-card"
+            style={{
+              background: 'rgba(24, 24, 27, 0.45)',
+              border: '1px solid rgba(255, 255, 255, 0.05)',
+              borderRadius: '16px',
+              padding: '24px',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between'
+            }}
+          >
+            <div>
+              <h3 style={{
+                fontSize: '11px',
+                fontWeight: 700,
+                color: 'var(--text-dim)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.08em',
+                marginBottom: '16px',
+                fontFamily: 'var(--font-mono)'
+              }}>
+                Engineering Skills
+              </h3>
 
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '10px'
-            }}>
-              {skillLevels.map((skill) => (
-                <div
-                  key={skill.name}
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    border: '1px solid rgba(255, 255, 255, 0.04)',
-                    padding: '10px 16px',
-                    borderRadius: '8px',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center'
-                  }}
-                >
-                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#e4e4e7' }}>{skill.name}</span>
-                  <span style={{
-                    fontSize: '10.5px',
-                    fontWeight: 700,
-                    color: skill.color,
-                    background: `${skill.color}10`,
-                    border: `1px solid ${skill.color}30`,
-                    padding: '3px 8px',
-                    borderRadius: '4px',
-                    fontFamily: 'var(--font-mono)',
-                    letterSpacing: '0.03em'
-                  }}>
-                    {skill.level}
-                  </span>
-                </div>
-              ))}
+              <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '10px'
+              }}>
+                {skillLevels.map((skill) => (
+                  <div
+                    key={skill.name}
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.01)',
+                      border: '1px solid rgba(255, 255, 255, 0.04)',
+                      padding: '8px 14px',
+                      borderRadius: '8px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center'
+                    }}
+                  >
+                    <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-muted)' }}>{skill.name}</span>
+                    <span style={{
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      color: skill.color,
+                      background: `${skill.color}08`,
+                      border: `1px solid ${skill.color}25`,
+                      padding: '3px 8px',
+                      borderRadius: '4px',
+                      fontFamily: 'var(--font-mono)',
+                      letterSpacing: '0.03em'
+                    }}>
+                      {skill.level}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Panel: Current Mission */}
-          <div style={{
-            background: 'rgba(24, 24, 27, 0.4)',
-            border: '1px solid rgba(255, 255, 255, 0.05)',
-            borderRadius: '16px',
-            padding: '24px',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between'
-          }}>
+          <motion.div
+            whileHover={{
+              y: -3,
+              borderColor: 'rgba(255, 255, 255, 0.12)',
+              boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45)'
+            }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="dashboard-card"
+            style={{
+              background: 'rgba(24, 24, 27, 0.45)',
+              border: '1px solid rgba(255, 255, 255, 0.05)',
+              borderRadius: '16px',
+              padding: '24px',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              height: '100%'
+            }}
+          >
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                <Terminal size={14} className="text-zinc-500" />
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#71717a', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
+                <Terminal size={14} className="icon-wrapper" style={{ color: 'var(--text-dim)' }} />
+                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', fontFamily: 'var(--font-mono)', letterSpacing: '0.05em' }}>
                   Current Mission
                 </span>
               </div>
-              <p style={{ fontSize: '13px', color: '#f4f4f5', fontWeight: 500, lineHeight: 1.6, margin: 0 }}>
-                My goal is to become a backend software engineer capable of designing scalable, secure, and AI-powered enterprise applications.
+              <p style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 550, lineHeight: 1.6, margin: 0 }}>
+                My goal is to become a software engineer specializing in building scalable, secure, cloud-ready applications and distributed systems.
               </p>
-              <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.6, marginTop: '16px', margin: '16px 0 0 0' }}>
+              <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.6, marginTop: '12px', margin: '12px 0 0 0' }}>
                 Every project I build focuses on production-ready architecture, clean code, security best practices, and real-world problem solving.
               </p>
             </div>
-          </div>
+          </motion.div>
 
         </div>
 
         {/* Bottom Segment: Currently Learning pills */}
-        <div style={{
-          background: 'rgba(24, 24, 27, 0.4)',
-          border: '1px solid rgba(255, 255, 255, 0.05)',
-          borderRadius: '16px',
-          padding: '20px 24px',
-          backdropFilter: 'blur(8px)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '16px',
-          flexWrap: 'wrap',
-          marginBottom: '24px'
-        }} className="learning-panel">
-          <span style={{
-            fontSize: '11px',
-            fontWeight: 700,
-            color: '#71717a',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            fontFamily: 'var(--font-mono)',
-            whiteSpace: 'nowrap'
-          }}>
-            Currently Learning:
-          </span>
+        <motion.div
+          whileHover={{
+            y: -3,
+            borderColor: 'rgba(255, 255, 255, 0.12)',
+            boxShadow: '0 12px 28px rgba(0, 0, 0, 0.45)'
+          }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          className="dashboard-card learning-panel"
+          style={{
+            background: 'rgba(24, 24, 27, 0.45)',
+            border: '1px solid rgba(255, 255, 255, 0.05)',
+            borderRadius: '16px',
+            padding: '20px 24px',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '16px',
+            flexWrap: 'wrap',
+            marginBottom: '24px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <motion.span
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                background: 'var(--accent)',
+                display: 'inline-block',
+                flexShrink: 0
+              }}
+            />
+            <span style={{
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'var(--text-dim)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              fontFamily: 'var(--font-mono)',
+              whiteSpace: 'nowrap'
+            }}>
+              Currently Learning:
+            </span>
+          </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {learningPills.map((item, idx) => (
               <motion.span
                 key={idx}
                 animate={{
-                  boxShadow: ['0 0 0 rgba(139, 92, 246, 0)', '0 0 10px rgba(139, 92, 246, 0.15)', '0 0 0 rgba(139, 92, 246, 0)']
+                  boxShadow: ['0 0 0 rgba(167, 139, 250, 0)', '0 0 10px rgba(167, 139, 250, 0.15)', '0 0 0 rgba(167, 139, 250, 0)']
                 }}
                 transition={{
                   duration: 2.5,
@@ -345,8 +449,8 @@ export function EngineeringDashboard() {
                   fontSize: '11px',
                   fontWeight: 600,
                   color: '#c084fc',
-                  background: 'rgba(139, 92, 246, 0.06)',
-                  border: '1px solid rgba(139, 92, 246, 0.2)',
+                  background: 'rgba(167, 139, 250, 0.05)',
+                  border: '1px solid rgba(167, 139, 250, 0.18)',
                   padding: '4px 12px',
                   borderRadius: '99px',
                   fontFamily: 'var(--font-mono)'
@@ -356,7 +460,7 @@ export function EngineeringDashboard() {
               </motion.span>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Footer Segment: Quote Banner */}
         <div style={{
@@ -374,7 +478,7 @@ export function EngineeringDashboard() {
           <p style={{
             fontSize: '13px',
             fontStyle: 'italic',
-            color: '#a1a1aa',
+            color: 'var(--text-dim)',
             lineHeight: 1.5,
             margin: 0,
             textAlign: 'center'
@@ -386,6 +490,15 @@ export function EngineeringDashboard() {
       </div>
 
       <style>{`
+        .dashboard-card {
+          transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+        }
+        .icon-wrapper {
+          transition: transform 0.25s ease;
+        }
+        .dashboard-card:hover .icon-wrapper {
+          transform: rotate(8deg) scale(1.05);
+        }
         @media (max-width: 900px) {
           .top-layout-grid { grid-template-columns: 1fr !important; }
           .middle-layout-grid { grid-template-columns: 1fr !important; }

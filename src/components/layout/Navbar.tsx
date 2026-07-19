@@ -1,127 +1,248 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll } from 'framer-motion';
 import { useTheme } from '@/lib/theme';
 import { profile } from '@/data/profile';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-const themes = ['dark', 'light'] as const;
-const themeLabels: Record<string, string> = { dark: '🌙', light: '☀️' };
 
-const navLinks = [
+
+interface NavLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+const navLinks: NavLink[] = [
   { label: 'Home', href: '/#hero' },
   { label: 'About', href: '/about' },
-  { label: 'Featured Project', href: '/#featured-project' },
+  { label: 'Featured Projects', href: '/#project-case-studies' },
   { label: 'Projects', href: '/projects' },
   { label: 'Knowledge Hub', href: '/knowledge' },
   { label: 'Engineering Notebook', href: '/notebook' },
   { label: 'Certifications', href: '/certifications' },
-  { label: 'Resume', href: profile.resumeUrl, external: true },
+  { label: 'Resume', href: '/#resume' },
   { label: 'Contact', href: '/#contact' },
 ];
 
 export function Navbar() {
-  const { theme, setTheme, recruiterMode, setRecruiterMode, interviewMode, setInterviewMode } = useTheme();
+  const { recruiterMode, setRecruiterMode, interviewMode, setInterviewMode } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [activeSection, setActiveSection] = useState('hero');
+  const pathname = usePathname();
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Sense scroll direction to show/hide navbar
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setVisible(false);
+      } else {
+        setVisible(true);
+      }
+      setLastScrollY(currentScrollY);
+      setScrolled(currentScrollY > 20);
 
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
+      // Track active section for homepage links
+      if (pathname === '/') {
+        const sections = ['hero', 'featured-project', 'project-case-studies', 'resume', 'contact'];
+        const scrollPosition = currentScrollY + 240; // offset
+        for (const section of sections) {
+          const el = document.getElementById(section);
+          if (el) {
+            const top = el.offsetTop;
+            const height = el.offsetHeight;
+            if (scrollPosition >= top && scrollPosition < top + height) {
+              setActiveSection(section);
+              
+              // Sync URL hash dynamically to avoid stale state
+              const targetHash = section === 'hero' 
+                ? '/' 
+                : section === 'featured-project' 
+                  ? '#project-case-studies' 
+                  : `#${section}`;
+              
+              if (typeof window !== 'undefined') {
+                const currentHash = window.location.hash || '/';
+                if (currentHash !== targetHash) {
+                  window.history.replaceState(null, '', targetHash === '/' ? window.location.pathname : targetHash);
+                }
+              }
+              break;
+            }
+          }
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY, pathname]);
+
+
+
+  const isLinkActive = (href: string) => {
+    if (href.startsWith('/#') && pathname === '/') {
+      const sectionId = href.split('#')[1];
+      if (sectionId === 'project-case-studies') {
+        return activeSection === 'project-case-studies' || activeSection === 'featured-project';
+      }
+      return activeSection === sectionId;
+    }
+    return pathname === href || (href !== '/' && pathname.startsWith(href));
   };
 
   return (
     <header
       style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 800,
-        transition: 'all 0.2s ease',
-        background: scrolled ? 'var(--bg)' : 'transparent',
+        transition: 'transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s, border 0.25s, backdrop-filter 0.25s',
+        transform: visible ? 'translateY(0)' : 'translateY(-100%)',
+        background: scrolled ? 'rgba(9, 9, 11, 0.85)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(16px)' : 'none',
         borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
       }}
     >
-      <div className="container" style={{ display: 'flex', alignItems: 'center', height: '64px', justifyContent: 'space-between' }}>
+
+      <div className="container" style={{ display: 'flex', alignItems: 'center', height: '80px', justifyContent: 'space-between' }}>
         {/* Logo */}
-        <Link href="/" style={{
-          fontWeight: 700, fontSize: '16px',
-          color: 'var(--text)', textDecoration: 'none', letterSpacing: '-0.3px',
+        <div className="logo" style={{
+          display: 'flex',
+          alignItems: 'center',
+          flexShrink: 0,
+          marginRight: '36px'
         }}>
-          {profile.fullName}
-        </Link>
+          <Link href="/" style={{
+            textDecoration: 'none',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px'
+          }}>
+            {/* Terminal-inspired Logo Badge */}
+            <div className="logo-badge-wrapper" style={{
+              width: '38px',
+              height: '38px',
+              borderRadius: '12px',
+              padding: '1px',
+              overflow: 'hidden',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}>
+              <div className="logo-badge-inner" style={{
+                width: '100%',
+                height: '100%',
+                borderRadius: '11px',
+                background: 'rgba(9, 9, 11, 0.85)',
+                backdropFilter: 'blur(8px)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                position: 'relative',
+                overflow: 'hidden',
+              }}>
+                {/* SVG Icon representing </>, with slightly increased stroke weight */}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="logo-icon"
+                >
+                  <path d="M5 4L2 8L5 12" />
+                  <path d="M11 4L14 8L11 12" />
+                  <path d="M9.5 3L6.5 13" />
+                </svg>
+
+                {/* Shine Sweep Overlay */}
+                <div className="logo-shine" />
+              </div>
+            </div>
+            
+            {/* Name Text */}
+            <span style={{
+              fontWeight: 700,
+              fontSize: '17px',
+              color: 'var(--text)',
+              letterSpacing: '-0.5px',
+              whiteSpace: 'nowrap',
+              display: 'block'
+            }}>
+              Sai Pranav
+            </span>
+          </Link>
+        </div>
 
         {/* Nav links - desktop */}
-        <nav style={{ display: 'flex', gap: '8px' }} className="hidden-mobile">
+        <nav style={{ display: 'flex', gap: '8px', alignItems: 'center' }} className="hidden-mobile">
           {navLinks.map((link) => {
-            if (link.label === 'Resume') {
-              return (
-                <span
-                  key={link.label}
-                  style={{
-                    padding: '6px 12px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
-                    color: 'var(--text-dim)', cursor: 'not-allowed', transition: 'all 0.15s',
-                    opacity: 0.5
-                  }}
-                  title="Resume Coming Soon"
-                >
-                  Resume
-                </span>
-              );
-            }
+            const isActive = isLinkActive(link.href);
+            const linkStyle: React.CSSProperties = {
+              padding: '6px 14px',
+              fontSize: '13px',
+              fontWeight: isActive ? 600 : 500,
+              color: isActive ? 'var(--text)' : 'var(--text-muted)',
+              textDecoration: 'none',
+              transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+              textShadow: isActive ? '0 0 8px rgba(255, 255, 255, 0.25)' : 'none',
+              position: 'relative'
+            };
+
+
+
+            const content = (
+              <>
+                {link.label}
+                <span className="nav-hover-line" style={{
+                  position: 'absolute',
+                  bottom: '2px',
+                  left: '14px',
+                  right: '14px',
+                  height: '1.5px',
+                  background: 'var(--text)',
+                  transform: isActive ? 'scaleX(1)' : 'scaleX(0)',
+                  transformOrigin: isActive ? 'left' : 'right',
+                  transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                  opacity: 0.8
+                }} />
+              </>
+            );
+
             return link.external ? (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{
-                  padding: '6px 12px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
-                  color: 'var(--text-muted)', textDecoration: 'none', transition: 'all 0.15s',
-                }}
-                onMouseEnter={(e) => {
-                  (e.target as HTMLElement).style.color = 'var(--text)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.target as HTMLElement).style.color = 'var(--text-muted)';
-                }}
+                style={linkStyle}
+                className="nav-link-premium"
               >
-                {link.label}
+                {content}
               </a>
             ) : (
               <Link
                 key={link.label}
                 href={link.href}
-                style={{
-                  padding: '6px 12px', borderRadius: '6px', fontSize: '13px', fontWeight: 500,
-                  color: 'var(--text-muted)', textDecoration: 'none', transition: 'all 0.15s',
-                }}
-                onMouseEnter={(e) => {
-                  (e.target as HTMLElement).style.color = 'var(--text)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.target as HTMLElement).style.color = 'var(--text-muted)';
-                }}
+                style={linkStyle}
+                className="nav-link-premium"
               >
-                {link.label}
+                {content}
               </Link>
             );
           })}
 
-          {/* Theme toggle */}
-          <button
-            onClick={toggleTheme}
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              marginLeft: '8px', fontSize: '14px', display: 'flex', alignItems: 'center',
-            }}
-            title={`Toggle Theme`}
-          >
-            {themeLabels[theme === 'light' ? 'dark' : 'light']}
-          </button>
+
 
           {/* Recruiter Mode Toggle */}
           <button
@@ -294,8 +415,18 @@ export function Navbar() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           style={{
-            background: 'var(--bg)', borderBottom: '1px solid var(--border)',
-            padding: '12px 24px', display: 'flex', flexDirection: 'column', gap: '8px',
+            position: 'absolute',
+            top: '80px',
+            left: 0,
+            right: 0,
+            background: 'rgba(9, 9, 11, 0.96)',
+            backdropFilter: 'blur(16px)',
+            borderBottom: '1px solid var(--border)',
+            padding: '20px 24px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4px',
+            boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
           }}
         >
           {navLinks.map((link) => {
@@ -342,15 +473,7 @@ export function Navbar() {
               </Link>
             );
           })}
-          <button
-            onClick={() => { toggleTheme(); setMobileOpen(false); }}
-            style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              padding: '8px 0', fontSize: '14px', textAlign: 'left', color: 'var(--text-muted)',
-            }}
-          >
-            Theme: {themeLabels[theme]}
-          </button>
+
           <button
             onClick={() => { setRecruiterMode(!recruiterMode); setMobileOpen(false); }}
             style={{

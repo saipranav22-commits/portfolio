@@ -3,17 +3,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  GitBranch, Database, ShieldAlert, Cpu, Terminal, Sparkles, 
-  HelpCircle, MessageSquareCode, Quote, Settings, HardDrive
+  Database, ShieldAlert, Cpu, Terminal, Sparkles, 
+  MessageSquareCode, Settings, HardDrive
 } from 'lucide-react';
 
 interface DecisionCard {
   id: string;
+  tag: string;
   question: string;
   answer: React.ReactNode;
+  tradeoff: string;
+  footerBadge: string;
   icon: React.ReactNode;
   color: string;
-  tag: string;
 }
 
 export function EngineeringDecisions() {
@@ -24,10 +26,12 @@ export function EngineeringDecisions() {
       question: 'Why Spring Boot?',
       answer: (
         <>
-          <strong style={{ color: 'var(--text)' }}>Spring Boot</strong> provides a mature ecosystem for building scalable REST APIs with strong dependency injection, security, database integration, and production-ready features. It allows me to focus on solving business problems rather than configuring infrastructure.
+          <strong style={{ color: 'var(--text)' }}>Spring Boot</strong> provides a mature ecosystem for building scalable REST APIs with strong dependency injection, security framework integration, and production-ready features.
         </>
       ),
-      icon: <Settings size={18} />,
+      tradeoff: 'Higher memory usage in exchange for faster development and maintainability.',
+      footerBadge: 'Enterprise Pattern',
+      icon: <Settings size={16} />,
       color: '#3b82f6'
     },
     {
@@ -36,10 +40,12 @@ export function EngineeringDecisions() {
       question: 'Why PostgreSQL?',
       answer: (
         <>
-          <strong style={{ color: 'var(--text)' }}>PostgreSQL</strong> offers strong ACID compliance, advanced indexing, excellent performance, and enterprise-grade reliability, making it well suited for secure backend applications where data integrity is critical.
+          <strong style={{ color: 'var(--text)' }}>PostgreSQL</strong> offers strong ACID compliance, advanced indexing, excellent query performance, and enterprise-grade relational database reliability.
         </>
       ),
-      icon: <Database size={18} />,
+      tradeoff: 'More configuration than lightweight databases but significantly stronger reliability.',
+      footerBadge: 'Scalable',
+      icon: <Database size={16} />,
       color: '#06b6d4'
     },
     {
@@ -48,10 +54,12 @@ export function EngineeringDecisions() {
       question: 'Why JWT Authentication?',
       answer: (
         <>
-          <strong style={{ color: 'var(--text)' }}>JWT</strong> enables stateless authentication, making applications easier to scale horizontally while keeping API communication secure. Combined with refresh token rotation and RBAC, it provides a robust authentication mechanism for modern web applications.
+          <strong style={{ color: 'var(--text)' }}>JWT</strong> enables stateless authentication, making services easier to scale horizontally while maintaining secure API communication with refresh token rotation and RBAC.
         </>
       ),
-      icon: <ShieldAlert size={18} />,
+      tradeoff: 'Stateless authentication requires refresh token lifecycle management.',
+      footerBadge: 'Secure by Design',
+      icon: <ShieldAlert size={16} />,
       color: '#ef4444'
     },
     {
@@ -60,10 +68,12 @@ export function EngineeringDecisions() {
       question: 'Why Docker?',
       answer: (
         <>
-          <strong style={{ color: 'var(--text)' }}>Docker</strong> ensures consistent environments across development and deployment. Containerization simplifies application setup, dependency management, and future cloud deployment.
+          <strong style={{ color: 'var(--text)' }}>Docker</strong> ensures consistent application environments across development, testing, and production phases, simplifying deployment pipelines.
         </>
       ),
-      icon: <HardDrive size={18} />,
+      tradeoff: 'Additional deployment complexity for reproducible environments.',
+      footerBadge: 'Production Ready',
+      icon: <HardDrive size={16} />,
       color: '#f59e0b'
     },
     {
@@ -72,10 +82,12 @@ export function EngineeringDecisions() {
       question: 'Why Zero Trust?',
       answer: (
         <>
-          Modern systems cannot assume that users or devices are trustworthy simply because they are inside the network. Every request must be verified, authenticated, and authorized before access is granted. The core objective of my platform is applying a <strong style={{ color: 'var(--text)' }}>Zero Trust</strong> security posture.
+          Every request must be verified, authenticated, and authorized dynamically before access is granted, removing internal network security assumptions.
         </>
       ),
-      icon: <Terminal size={18} />,
+      tradeoff: 'Increased authorization overhead for substantially stronger security.',
+      footerBadge: 'Secure by Design',
+      icon: <Terminal size={16} />,
       color: '#10b981'
     },
     {
@@ -84,10 +96,12 @@ export function EngineeringDecisions() {
       question: 'Why AI Integration?',
       answer: (
         <>
-          Large Language Models and <strong style={{ color: 'var(--text)' }}>AI</strong> security components can enhance security platforms by explaining incidents, summarizing threats, and assisting analysts in understanding complex security events through natural language interactions.
+          Large Language Models enhance system logging by summarizing threat events, explaining anomalies, and assisting security analysts.
         </>
       ),
-      icon: <Sparkles size={18} />,
+      tradeoff: 'Higher compute cost for improved threat analysis and incident investigation.',
+      footerBadge: 'Enterprise Pattern',
+      icon: <Sparkles size={16} />,
       color: '#8b5cf6'
     }
   ];
@@ -97,7 +111,7 @@ export function EngineeringDecisions() {
       borderTop: '1px solid rgba(255, 255, 255, 0.05)',
       background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.98) 0%, #09090b 100%)',
       position: 'relative',
-      padding: '100px 0'
+      padding: '80px 0'
     }}>
       <div className="container" style={{ maxWidth: '1200px' }}>
 
@@ -107,70 +121,144 @@ export function EngineeringDecisions() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          style={{ marginBottom: '56px' }}
+          style={{ marginBottom: '48px' }}
         >
-          <div style={{
-            fontSize: '11px',
-            fontWeight: 700,
-            color: '#8b5cf6',
-            textTransform: 'uppercase',
-            letterSpacing: '0.15em',
-            marginBottom: '8px',
-            fontFamily: 'var(--font-mono)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px'
-          }}>
-            <MessageSquareCode size={12} /> Architectural Decision Records
+          <div style={{ marginBottom: '16px' }}>
+            <div style={{
+              fontSize: '11px',
+              fontWeight: 700,
+              color: 'var(--accent)',
+              textTransform: 'uppercase',
+              letterSpacing: '0.15em',
+              fontFamily: 'var(--font-mono)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              marginBottom: '4px'
+            }}>
+              <MessageSquareCode size={12} /> Architectural Decision Records
+            </div>
+            <span style={{ fontSize: '11px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)' }}>
+              Inspired by Architecture Decision Records (ADR) commonly used in professional software engineering teams.
+            </span>
           </div>
-          <h2 style={{ fontSize: '28px', fontWeight: 900, color: '#f4f4f5', marginBottom: '12px' }}>
+          <h2 style={{ fontSize: '28px', fontWeight: 900, color: 'var(--text)', marginBottom: '16px' }}>
             Engineering Decisions
           </h2>
-          <p style={{ fontSize: '15px', color: '#71717a', maxWidth: '640px', margin: 0, lineHeight: 1.6 }}>
-            Every technical choice in my projects is driven by scalability, maintainability, security, and real-world engineering trade-offs.
+          <p style={{ fontSize: '14px', color: 'var(--text-muted)', maxWidth: '640px', margin: 0, lineHeight: 1.55 }}>
+            Every technology in this portfolio was selected after evaluating scalability, maintainability, security, and long-term engineering trade-offs.
           </p>
         </motion.div>
 
         {/* Decisions Grid Layout */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-          gap: '20px',
-          marginBottom: '32px'
-        }}>
+        <div 
+          className="decisions-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: '24px',
+            alignItems: 'stretch'
+          }}
+        >
           {decisions.map((decision, i) => (
             <motion.div
               key={decision.id}
-              whileHover={{ y: -4 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.5, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ 
+                y: -4,
+                borderColor: 'rgba(255, 255, 255, 0.12)',
+                boxShadow: '0 16px 36px rgba(0, 0, 0, 0.45)'
+              }}
               style={{
-                background: 'rgba(24, 24, 27, 0.4)',
+                background: 'rgba(24, 24, 27, 0.45)',
                 border: '1px solid rgba(255, 255, 255, 0.05)',
                 borderRadius: '16px',
                 padding: '24px',
                 backdropFilter: 'blur(12px)',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'space-between',
-                minHeight: '220px',
+                height: '100%',
                 position: 'relative'
               }}
+              className="decision-card"
             >
-              {/* Header Details (ID + Tag) */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              {/* Header Details (ID + Status) */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)' }}>
+                <div>
+                  <span>{decision.id}</span>
+                  <span style={{ margin: '0 8px' }}>•</span>
+                  <span>July 2026</span>
+                </div>
                 <span style={{
-                  fontSize: '10px',
+                  fontSize: '9px',
                   fontWeight: 700,
-                  color: '#71717a',
-                  fontFamily: 'var(--font-mono)'
+                  color: '#34d399',
+                  background: 'rgba(52, 211, 153, 0.08)',
+                  border: '1px solid rgba(52, 211, 153, 0.2)',
+                  padding: '2px 6px',
+                  borderRadius: '4px',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em'
                 }}>
-                  {decision.id}
+                  Accepted
                 </span>
+              </div>
+
+              {/* Question / Title */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+                <div 
+                  className="decision-icon-badge"
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    background: 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: decision.color,
+                    transition: 'transform 250ms, border-color 250ms, box-shadow 250ms'
+                  }}
+                >
+                  {decision.icon}
+                </div>
+                <h3 style={{ fontSize: '14.5px', fontWeight: 800, color: 'var(--text)', margin: 0 }}>
+                  {decision.question}
+                </h3>
+              </div>
+
+              {/* Answer / Body Text */}
+              <p style={{ 
+                fontSize: '13px', 
+                color: 'var(--text-muted)', 
+                lineHeight: 1.6, 
+                margin: 0
+              }}>
+                {decision.answer}
+              </p>
+
+              {/* Engineering Trade-off Section */}
+              <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.04)' }}>
+                <strong style={{ color: 'var(--text)', display: 'block', fontSize: '9px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
+                  Engineering Trade-off
+                </strong>
+                <p style={{ fontSize: '12px', color: 'var(--text-dim)', lineHeight: 1.5, margin: 0, fontStyle: 'italic' }}>
+                  {decision.tradeoff}
+                </p>
+              </div>
+
+              {/* Footer row with tag and footer badge */}
+              <div style={{ marginTop: 'auto', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{
                   fontSize: '9px',
                   fontWeight: 700,
                   color: decision.color,
-                  background: `${decision.color}12`,
-                  border: `1px solid ${decision.color}25`,
+                  background: `${decision.color}0a`,
+                  border: `1px solid ${decision.color}20`,
                   padding: '2px 8px',
                   borderRadius: '4px',
                   fontFamily: 'var(--font-mono)',
@@ -179,73 +267,49 @@ export function EngineeringDecisions() {
                 }}>
                   {decision.tag}
                 </span>
-              </div>
-
-              {/* Question / Title */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-                <div style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '6px',
-                  background: `${decision.color}12`,
-                  border: `1px solid ${decision.color}25`,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: decision.color
+                
+                <span style={{
+                  fontSize: '9px',
+                  fontWeight: 700,
+                  color: 'var(--text-dim)',
+                  background: 'rgba(255, 255, 255, 0.02)',
+                  border: '1px solid rgba(255, 255, 255, 0.05)',
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  fontFamily: 'var(--font-mono)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em'
                 }}>
-                  {decision.icon}
-                </div>
-                <h3 style={{ fontSize: '14.5px', fontWeight: 800, color: '#f4f4f5', margin: 0 }}>
-                  {decision.question}
-                </h3>
+                  {decision.footerBadge}
+                </span>
               </div>
 
-              {/* Answer / Body Text */}
-              <p style={{ 
-                fontSize: '13px', 
-                color: '#94a3b8', 
-                lineHeight: 1.6, 
-                margin: 0,
-                flex: 1
-              }}>
-                {decision.answer}
-              </p>
             </motion.div>
           ))}
         </div>
 
-        {/* Full-Width Quote Card at Bottom */}
-        <motion.div
-          whileHover={{ scale: 1.01 }}
-          style={{
-            background: 'rgba(24, 24, 27, 0.2)',
-            border: '1px solid rgba(255, 255, 255, 0.03)',
-            borderRadius: '16px',
-            padding: '28px 32px',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '16px',
-            textAlign: 'center'
-          }}
-        >
-          <Quote size={20} className="text-zinc-500 flex-shrink-0" />
-          <p style={{
-            fontSize: '14px',
-            fontWeight: 500,
-            fontStyle: 'italic',
-            color: '#a1a1aa',
-            lineHeight: 1.6,
-            margin: 0,
-            maxWidth: '680px'
-          }}>
-            &ldquo;Good developers learn technologies. Great engineers understand why a technology is the right choice.&rdquo;
-          </p>
-        </motion.div>
-
       </div>
+
+      <style>{`
+        .decision-card {
+          transition: border-color 250ms, box-shadow 250ms, transform 250ms;
+        }
+        .decision-card:hover .decision-icon-badge {
+          transform: rotate(5deg) scale(1.03);
+          border-color: rgba(255, 255, 255, 0.15) !important;
+          box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+        }
+        @media (max-width: 1024px) {
+          .decisions-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+        @media (max-width: 680px) {
+          .decisions-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

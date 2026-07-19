@@ -25,7 +25,7 @@ export function Contact() {
             Let&apos;s build something <span className="text-gradient">great together</span>
           </h2>
           <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '500px', margin: '0 auto', lineHeight: 1.7 }}>
-            I&apos;m currently open to backend engineering roles. If you have an interesting problem to solve, let&apos;s talk.
+            I&apos;m currently open to software engineering roles. If you have an interesting problem to solve, let&apos;s talk.
           </p>
         </motion.div>
 

@@ -1,6 +1,7 @@
 'use client';
+
+import React from 'react';
 import { motion } from 'framer-motion';
-import { profile } from '@/data/profile';
 import { Terminal, Shield, Award, Cpu, BookOpen, Layers } from 'lucide-react';
 import Link from 'next/link';
 
@@ -9,40 +10,31 @@ export function Hero() {
     <section
       id="hero"
       style={{
-        minHeight: '88vh',
+        minHeight: '90vh',
         display: 'flex',
         alignItems: 'center',
-        background: 'var(--bg)',
-        paddingTop: '80px',
+        paddingTop: '96px',
+        paddingBottom: '80px', // balanced vertical padding
         position: 'relative',
         overflow: 'hidden',
+        // Subtle engineering grid + radial glow
+        background: 'radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.04) 0%, transparent 60%), linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px)',
+        backgroundSize: '100% 100%, 28px 28px, 28px 28px',
       }}
     >
-      {/* Subtle background radial gradient for depth */}
-      <div style={{
-        position: 'absolute',
-        top: '20%',
-        right: '10%',
-        width: '500px',
-        height: '500px',
-        background: 'radial-gradient(circle, rgba(37, 99, 235, 0.04) 0%, transparent 70%)',
-        pointerEvents: 'none',
-        zIndex: 0,
-      }} />
-
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div className="hero-grid" style={{
           display: 'grid',
-          gridTemplateColumns: '1.2fr 0.8fr',
-          gap: '64px',
+          gridTemplateColumns: '1.250fr 0.750fr',
+          gap: '48px',
           alignItems: 'center',
         }}>
           {/* Left Side: Professional Introduction */}
           <motion.div
             className="hero-left-column"
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             style={{ display: 'flex', flexDirection: 'column' }}
           >
             {/* Developer Name */}
@@ -62,7 +54,7 @@ export function Hero() {
 
             {/* Top Label */}
             <div style={{
-              fontSize: '12px',
+              fontSize: '11px',
               fontWeight: 700,
               color: 'var(--accent)',
               textTransform: 'uppercase',
@@ -70,7 +62,7 @@ export function Hero() {
               marginBottom: '24px',
               fontFamily: 'var(--font-mono)',
             }}>
-              JAVA • SPRING BOOT • SECURITY
+              JAVA • SPRING BOOT • BACKEND SYSTEMS • SECURITY
             </div>
 
             {/* Main Heading */}
@@ -81,95 +73,100 @@ export function Hero() {
               letterSpacing: '-0.02em',
               color: 'var(--text)',
               marginBottom: '24px',
+              maxWidth: '620px',
             }}>
-              Building secure, scalable backend systems with Java and Spring Boot.
+              Building secure, scalable software for modern applications.
             </h1>
 
-            {/* Short Introduction */}
+            {/* Improved Short Description */}
             <p style={{
               fontSize: '16px',
               color: 'var(--text-muted)',
-              lineHeight: 1.65,
-              marginBottom: '40px',
+              lineHeight: 1.75,
+              marginBottom: '28px',
               fontWeight: 450,
+              maxWidth: '600px'
             }}>
-              I enjoy solving real engineering problems by designing secure backend systems, scalable APIs, and production-ready applications while continuously improving my understanding of software architecture.
+              I build production-oriented software using Java and Spring Boot, with a focus on secure APIs, reliable data systems, and maintainable architecture. I enjoy solving real engineering problems with clean, practical solutions.
             </p>
+
+            {/* Tech Stack Chips */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '36px' }}>
+              {['Java 21', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'Spring Security', 'Docker', 'Git'].map((skill) => (
+                <motion.span
+                  key={skill}
+                  whileHover={{ y: -2, borderColor: 'rgba(255, 255, 255, 0.2)', background: 'rgba(255, 255, 255, 0.05)' }}
+                  transition={{ duration: 0.2 }}
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    padding: '4px 10px',
+                    borderRadius: '6px',
+                    background: 'rgba(255, 255, 255, 0.02)',
+                    border: '1px solid rgba(255, 255, 255, 0.06)',
+                    color: 'var(--text-muted)',
+                    cursor: 'default',
+                    fontFamily: 'var(--font-mono)'
+                  }}
+                >
+                  {skill}
+                </motion.span>
+              ))}
+            </div>
 
             {/* Buttons */}
             <div className="hero-buttons" style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '40px', flexWrap: 'wrap' }}>
               <Link
-                href="/#featured-project"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  padding: '12px 24px',
-                  borderRadius: 'var(--radius)',
-                  background: 'var(--text)',
-                  color: 'var(--bg)',
-                  textDecoration: 'none',
-                  fontWeight: 600,
-                  fontSize: '13px',
-                  transition: 'opacity 0.2s',
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.9')}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
+                href="/projects"
+                className="btn btn-primary"
               >
-                View Featured Project
+                View Projects →
               </Link>
 
-              <button
-                disabled
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  padding: '12px 24px',
-                  borderRadius: 'var(--radius)',
-                  border: '1px solid var(--border)',
-                  color: 'var(--text-muted)',
-                  background: 'transparent',
-                  cursor: 'not-allowed',
-                  fontWeight: 600,
-                  fontSize: '13px',
-                }}
+              <a
+                href="/resume/Sai_Pranav_Resume.pdf"
+                download="Sai_Pranav_Resume.pdf"
+                className="btn btn-outline"
               >
-                Resume Coming Soon
-              </button>
+                Download Resume
+              </a>
             </div>
 
             {/* Unique Section: Engineering Philosophy */}
             <div style={{
-              paddingTop: '24px',
+              paddingTop: '22px',
               borderTop: '1px solid var(--border)',
+              maxWidth: '700px', // controlled readable width
             }}>
               <div style={{
                 fontSize: '11px',
                 fontWeight: 600,
                 color: 'var(--text-dim)',
                 textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                marginBottom: '8px',
+                letterSpacing: '0.1em',
+                marginBottom: '11px',
                 fontFamily: 'var(--font-mono)',
               }}>
-                Engineering Philosophy
+                ENGINEERING PHILOSOPHY
               </div>
               <p style={{
-                fontSize: '14px',
+                fontSize: '15px',
                 fontStyle: 'italic',
                 color: 'var(--text-muted)',
-                lineHeight: 1.5,
+                lineHeight: 1.6,
                 fontWeight: 400,
+                margin: 0
               }}>
-                &ldquo;I believe software should be secure, maintainable, and designed for long-term scalability rather than quick fixes.&rdquo;
+                &ldquo;I believe software should be secure, maintainable, and designed for long-term reliability &mdash; not just quick fixes.&rdquo;
               </p>
             </div>
           </motion.div>
 
-          {/* Right Side: Premium Developer Status Card */}
+          {/* Right Side: Premium Engineering Status Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="card" style={{
               padding: '24px',
@@ -187,7 +184,7 @@ export function Hero() {
                 marginBottom: '20px',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Terminal size={14} style={{ color: 'var(--accent)' }} />
+                  <Terminal size={14} style={{ color: 'var(--text-dim)' }} />
                   <span style={{
                     fontSize: '12px',
                     fontWeight: 700,
@@ -196,7 +193,7 @@ export function Hero() {
                     textTransform: 'uppercase',
                     fontFamily: 'var(--font-mono)',
                   }}>
-                    Developer Status
+                    Engineering Status
                   </span>
                 </div>
                 <div style={{
@@ -207,12 +204,16 @@ export function Hero() {
                   color: 'var(--green)',
                   fontWeight: 600,
                 }}>
-                  <span style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    background: 'var(--green)',
-                  }} />
+                  <motion.span 
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: 'var(--green)'
+                    }} 
+                  />
                   Active
                 </div>
               </div>
@@ -220,58 +221,48 @@ export function Hero() {
               {/* Status items */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 {/* Current Build */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Current Build
-                  </span>
-                  <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Layers size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-                    AI-Powered Zero Trust Data Protection Platform
-                  </span>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
+                  <Layers size={16} style={{ color: 'var(--text-dim)', flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Current Build</div>
+                    <div style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>AI-Powered Zero Trust Data Protection Platform</div>
+                  </div>
                 </div>
 
                 {/* Current Focus */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Current Focus
-                  </span>
-                  <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 550, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Cpu size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-                    Backend Engineering
-                  </span>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
+                  <Cpu size={16} style={{ color: 'var(--text-dim)', flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Current Focus</div>
+                    <div style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>Software Engineering</div>
+                  </div>
                 </div>
 
                 {/* Learning */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Learning
-                  </span>
-                  <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 550, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <BookOpen size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-                    Docker, AWS Fundamentals, Redis, Kafka
-                  </span>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
+                  <BookOpen size={16} style={{ color: 'var(--text-dim)', flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Learning</div>
+                    <div style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>Docker, AWS Fundamentals</div>
+                  </div>
                 </div>
 
-                {/* DSA metrics */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    DSA Progress
-                  </span>
-                  <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 550, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Award size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-                    400+ Problems Solved
-                  </span>
+                {/* DSA Progress */}
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
+                  <Award size={16} style={{ color: 'var(--text-dim)', flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Problem Solving</div>
+                    <div style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>400+ DSA Problems Solved</div>
+                  </div>
                 </div>
 
                 {/* Availability */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-dim)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    Availability
-                  </span>
-                  <span style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 550, display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Shield size={13} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-                    Open to Software Engineering Opportunities
-                  </span>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', paddingBottom: '4px' }}>
+                  <Shield size={16} style={{ color: 'var(--text-dim)', flexShrink: 0, marginTop: '2px' }} />
+                  <div>
+                    <div style={{ fontSize: '10px', color: 'var(--text-dim)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '2px' }}>Availability</div>
+                    <div style={{ fontSize: '13px', color: 'var(--text)', fontWeight: 600 }}>Open to Software Engineering Opportunities</div>
+                  </div>
                 </div>
 
                 {/* Latest updates */}

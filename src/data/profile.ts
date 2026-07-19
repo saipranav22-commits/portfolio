@@ -29,6 +29,6 @@ export const profile = {
     email: "saipranav2124@gmail.com",
     phone: "+91 9994513049",
   },
-  resumeUrl: "/resume.pdf",
+  resumeUrl: "/resume/Sai_Pranav_Resume.pdf",
   yearsActive: new Date().getFullYear() - 2023,
 };

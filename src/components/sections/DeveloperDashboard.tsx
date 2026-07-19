@@ -34,7 +34,7 @@ export function DeveloperDashboard() {
                 style={{ padding: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
               >
                 <div style={{
                   width: '36px', height: '36px', borderRadius: '8px', display: 'flex',
@@ -57,7 +57,7 @@ export function DeveloperDashboard() {
             style={{ padding: '16px', display: 'flex', alignItems: 'center', gap: '12px', gridColumn: 'span 1' }}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35 }}
+            transition={{ duration: 0.5, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
             <div style={{
               width: '36px', height: '36px', borderRadius: '8px', display: 'flex',

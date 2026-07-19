@@ -137,7 +137,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
             <span style={{ fontSize: '12px', fontWeight: 650, color: 'var(--text-muted)' }}>SPENDING CATEGORIES</span>
             <span style={{ fontSize: '11px', color: 'var(--accent)' }}>ANALYTICS VISUALIZER</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', width: '100%' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '24px', width: '100%' }}>
             {/* Simple Circular SVG Chart Mockup */}
             <div style={{ position: 'relative', width: '80px', height: '80px' }}>
               <svg width="80" height="80" viewBox="0 0 36 36" style={{ transform: 'rotate(-90deg)' }}>
@@ -759,7 +759,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
           }} onMouseEnter={(e) => e.currentTarget.style.color = '#fff'} onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-muted)'}>
             <ArrowLeft size={16} /> Back to Portfolio
           </Link>
-          <div style={{ display: 'flex', gap: '20px', fontSize: '13px', fontWeight: 500, color: 'var(--text-dim)' }} className="hidden-mobile">
+          <div style={{ display: 'flex', gap: '24px', fontSize: '13px', fontWeight: 500, color: 'var(--text-dim)' }} className="hidden-mobile">
             <a href="#overview" style={{ color: 'inherit', textDecoration: 'none' }} className="hover-white">Overview</a>
             <a href="#features" style={{ color: 'inherit', textDecoration: 'none' }} className="hover-white">Live Features</a>
             <a href="#tech" style={{ color: 'inherit', textDecoration: 'none' }} className="hover-white">Technology Stack</a>
@@ -925,9 +925,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Overview Section */}
-      <section id="overview" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.3)' }}>
+      <section id="overview" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.3)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Project Overview</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px', marginBottom: '16px' }}>Project Overview</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -935,7 +935,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px', marginBottom: '56px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '64px' }}>
             {/* Card 1: Problem Statement */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -1137,9 +1137,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Core Features Section */}
-      <section id="core-features" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.3) 0%, rgba(9, 9, 11, 0.98) 100%)' }}>
+      <section id="core-features" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.3) 0%, rgba(9, 9, 11, 0.98) 100%)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Core Features</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px', marginBottom: '16px' }}>Core Features</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -1147,7 +1147,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '24px', marginBottom: '56px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '64px' }}>
             {coreFeaturesList.map((feat, idx) => {
               const isExpanded = expandedFeature === idx;
               return (
@@ -1253,9 +1253,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* System Architecture Section */}
-      <section id="architecture" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.2)' }}>
+      <section id="architecture" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.2)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>System Architecture</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px', marginBottom: '16px' }}>System Architecture</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -1263,7 +1263,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '24px', marginBottom: '56px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '64px' }}>
             {archModulesList.map((module, idx) => (
               <motion.div
                 key={idx}
@@ -1433,7 +1433,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
                   </div>
 
                   {/* Right Side: Structural Specifications */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                     
                     {/* Purpose */}
                     <div>
@@ -1504,9 +1504,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </AnimatePresence>
 
       {/* Database Design Explorer Section */}
-      <section id="database" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.15) 0%, rgba(9, 9, 11, 0.5) 100%)' }}>
+      <section id="database" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9, 9, 11, 0.15) 0%, rgba(9, 9, 11, 0.5) 100%)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Database Design Explorer</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px', marginBottom: '16px' }}>Database Design Explorer</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -1654,7 +1654,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
           </div>
 
           {/* Database Module Cards Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px', marginBottom: '56px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '64px' }}>
             {dbModulesList.filter(m => !m.hasTableExplorer && !m.hasDiagram).map((module, idx) => {
               const modKey = idx + 100;
               const isOpen = expandedDbModule === modKey;
@@ -1751,7 +1751,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* REST API Explorer Section */}
-      <section id="api-explorer" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.3)' }}>
+      <section id="api-explorer" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.3)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
           <div style={{ textAlign: 'center', marginBottom: '48px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>REST API Explorer</span>
@@ -2028,9 +2028,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Interactive Product Preview Section */}
-      <section id="product-preview" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9,9,11,0.2) 0%, rgba(9,9,11,0.6) 100%)' }}>
+      <section id="product-preview" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'linear-gradient(180deg, rgba(9,9,11,0.2) 0%, rgba(9,9,11,0.6) 100%)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Product Walkthrough</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px', marginBottom: '16px' }}>Interactive Product Preview</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -2240,7 +2240,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
           </div>
 
           {/* Action Buttons */}
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '56px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', marginBottom: '64px', flexWrap: 'wrap' }}>
             <button style={{
               background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.2)',
               color: '#10b981', padding: '10px 20px', borderRadius: '8px', fontSize: '12px',
@@ -2284,9 +2284,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Engineering Challenges & Trade-offs Section */}
-      <section id="challenges" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="challenges" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Engineering Depth</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px', marginBottom: '16px' }}>Engineering Challenges &amp; Trade-offs</h2>
             <p style={{ fontSize: '16px', color: 'var(--text-muted)', maxWidth: '800px', margin: '0 auto', lineHeight: 1.5 }}>
@@ -2295,7 +2295,7 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
           </div>
 
           {/* Challenge Cards Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px', marginBottom: '56px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '24px', marginBottom: '64px' }}>
             {engineeringChallenges.map((ch, cIdx) => {
               const isOpen = expandedChallenge === cIdx;
               return (
@@ -2433,9 +2433,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Live Features Section (Interactive Mockup) */}
-      <section id="features" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="features" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Interactive Preview</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Live Core Features</h2>
           </div>
@@ -2506,9 +2506,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Technology Stack Section */}
-      <section id="tech" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.3)' }}>
+      <section id="tech" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)', background: 'rgba(9, 9, 11, 0.3)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Technology</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>System Architecture Stack</h2>
           </div>
@@ -2577,9 +2577,9 @@ export function SmartExpenseTrackerDetail({ project }: ProjectDetailProps) {
       </section>
 
       {/* Quick Metrics Section */}
-      <section id="metrics" style={{ padding: '80px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
+      <section id="metrics" style={{ padding: '96px 0', borderTop: '1px solid rgba(255,255,255,0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '64px' }}>
             <span style={{ fontSize: '11px', fontWeight: 750, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.15em' }}>Performance</span>
             <h2 style={{ fontSize: '32px', fontWeight: 850, letterSpacing: '-0.02em', color: 'var(--text)', marginTop: '8px' }}>Benchmark Metrics</h2>
           </div>

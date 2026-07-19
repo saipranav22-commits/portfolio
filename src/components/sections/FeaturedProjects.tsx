@@ -132,8 +132,7 @@ export function FeaturedProjects() {
                         ))}
                       </div>
 
-                      {/* Footer links */}
-                      <div style={{ display: 'flex', gap: '12px', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
+                      <div className="project-actions" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', paddingTop: '16px', borderTop: '1px solid var(--border)' }}>
                         <a
                           href={project.githubUrl}
                           target="_blank"
