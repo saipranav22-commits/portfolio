@@ -7,13 +7,13 @@ import {
   Database, Layers, Cpu, GitBranch, ArrowLeft, ExternalLink,
   CheckCircle2, Zap, BookOpen, Sparkles, Server, Eye, RefreshCw,
   LayoutDashboard, Play, Search, Info, ChevronRight, MessageSquare,
-  Network, Star
+  Network, Star, Maximize2, X
 } from 'lucide-react';
 import Link from 'next/link';
 import type { Project } from '@/data/projects';
 
 export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
-  const [activeScreenshot, setActiveScreenshot] = useState<string | null>(null);
+  const [activeScreenshot, setActiveScreenshot] = useState<{ title: string; image: string; tag: string; explanation?: string } | string | null>(null);
   const [activeModal, setActiveModal] = useState<number | null>(null);
   const [activeApiGroup, setActiveApiGroup] = useState<string>('Authentication');
   const [expandedEndpoint, setExpandedEndpoint] = useState<string | null>(null);
@@ -2203,104 +2203,307 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
         </div>
       </section>
 
-      {/* SECTION 5: Application Screenshots */}
-      <section style={{ padding: '96px 0', background: 'rgba(9, 9, 11, 0.3)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
+      {/* SECTION 5: Premium Syvora Product Showcase */}
+      <section id="product-showcase" style={{ padding: '96px 0', background: 'rgba(9, 9, 11, 0.4)', borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
         <div className="container" style={{ maxWidth: '1200px' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '48px' }} className="sect-header">
-            <div>
-              <h2 style={{ fontSize: '13px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#3b82f6', marginBottom: '12px' }}>
-                Visual Sandbox
-              </h2>
-              <h3 style={{ fontSize: '32px', fontWeight: 800, color: '#f4f4f5' }}>
-                Application Workspace
-              </h3>
+          
+          {/* Section Header */}
+          <div style={{ textAlign: 'center', marginBottom: '72px' }}>
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 16px',
+              borderRadius: '99px',
+              background: 'rgba(37, 99, 235, 0.08)',
+              border: '1px solid rgba(37, 99, 235, 0.2)',
+              marginBottom: '16px'
+            }}>
+              <Sparkles size={14} style={{ color: '#60a5fa' }} />
+              <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#60a5fa', fontFamily: 'var(--font-mono)' }}>
+                Platform Interface Showcase
+              </span>
             </div>
-            <p style={{ fontSize: '14px', color: '#71717a', maxWidth: '380px', margin: 0 }} className="hidden-mobile">
-              A collection of system views mapping visual elements to their underlying security pipelines.
+            <h3 style={{ fontSize: 'clamp(2rem, 4vw, 2.75rem)', fontWeight: 900, color: '#f4f4f5', letterSpacing: '-0.02em', marginBottom: '12px' }}>
+              Syvora Product Showcase
+            </h3>
+            <p style={{ fontSize: '15px', color: '#94a3b8', maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
+              Production application screenshots demonstrating authentication security, real-time SOC threat monitoring, AI security analytics, alerts, and audit tracking.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '24px' }}>
-            {screenshots.map((s) => (
-              <div
-                key={s.id}
-                onClick={() => setActiveScreenshot(s.title)}
-                style={{
-                  background: '#18181b',
-                  border: '1px solid rgba(255, 255, 255, 0.06)',
-                  borderRadius: '12px',
-                  overflow: 'hidden',
-                  cursor: 'pointer',
-                  transition: 'all 0.25s'
-                }}
-                className="hover-card"
-              >
-                {/* CSS Styled Screen Mockup */}
-                <div style={{
-                  height: '140px',
-                  background: `linear-gradient(135deg, rgba(24,24,27,0.8), rgba(9,9,11,0.95))`,
-                  position: 'relative',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '16px'
-                }}>
-                  {/* Decorative ambient gradient matching category */}
-                  <div className={`absolute inset-0 bg-gradient-to-br ${s.color} opacity-10`} />
-                  
-                  {/* Mock dashboard wireframe layout */}
-                  <div style={{
-                    width: '100%',
-                    height: '100%',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
-                    borderRadius: '6px',
-                    background: 'rgba(0, 0, 0, 0.3)',
-                    padding: '8px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '6px',
-                    position: 'relative',
-                    zIndex: 1
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <div style={{ display: 'flex', gap: '3px' }}>
-                        <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#ef4444' }} />
-                        <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#f59e0b' }} />
-                        <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: '#10b981' }} />
+          {/* Product Showcase Items (Alternating Layout) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '88px' }}>
+            {[
+              {
+                id: 'authentication',
+                tag: '01 / AUTHENTICATION & ACCESS CONTROL',
+                title: 'Secure Authentication',
+                image: '/projects/syvora/authentication.png',
+                badge: 'JWT + RBAC',
+                badgeColor: '#3b82f6',
+                explanation: 'The Syvora Authentication Portal enforces continuous identity verification for every access request. It features RS256 asymmetric public/private key signing for 15-minute access tokens paired with Refresh Token Rotation (RTR) to mitigate credential reuse. Role-Based Access Control (RBAC) maps granular permissions (Admin, Analyst, User) across endpoints, while a high-performance Redis cache instantly blacklists revoked tokens on logout.',
+                bullets: [
+                  { label: 'JWT Authentication', desc: 'Stateless 15-min RS256 signed bearer tokens with public key validation.' },
+                  { label: 'Role-Based Access Control (RBAC)', desc: 'Method-level security filters protecting secure business endpoints.' },
+                  { label: 'Enterprise Login Portal', desc: 'One-click Admin and Analyst demo access profiles for sandbox evaluation.' },
+                  { label: 'Secure Session Management', desc: 'Redis token blacklist cache ensuring immediate session revocation.' }
+                ],
+                techChips: ['Java 21', 'Spring Security', 'RS256 JWT', 'Redis Blacklist', 'BCrypt']
+              },
+              {
+                id: 'dashboard',
+                tag: '02 / LIVE MONITORING',
+                title: 'Security Dashboard',
+                image: '/projects/syvora/dashboard.png',
+                badge: 'Real-Time SOC',
+                badgeColor: '#10b981',
+                explanation: 'The Security Dashboard acts as the central command center for Security Operations Center (SOC) teams. It continuously aggregates platform telemetry to present dynamic risk posture scores, 24-hour threat counts (7 critical threats detected), 31 active incidents requiring attention, 13 active users, and 45 logged audit events. A 30-day threat timeline charts attack trends to guide proactive incident response.',
+                bullets: [
+                  { label: 'Real-Time Monitoring', desc: 'Sub-second event aggregation displaying live system protection state.' },
+                  { label: 'Threat Metrics (24H)', desc: 'Live telemetry cards tracking 24-hour threat counts and active incidents.' },
+                  { label: 'Audit Overview', desc: 'Live counters tracking overall transactional events and system operations.' },
+                  { label: 'Active Users & Posture', desc: 'Monitors active user sessions and automated security posture scores.' }
+                ],
+                techChips: ['React 19', 'Tailwind CSS', 'Framer Motion', 'Recharts', 'Lucide']
+              },
+              {
+                id: 'security-analytics',
+                tag: '03 / THREAT INTELLIGENCE',
+                title: 'Security Analytics',
+                image: '/projects/syvora/security-analytics.png',
+                badge: 'OpenAPI & AI',
+                badgeColor: '#8b5cf6',
+                explanation: 'The Security Analytics suite integrates a fully interactive OpenAPI / Swagger specification console. It exposes dedicated AI Security Assistant routes (/api/ai/explain-threat, /api/ai/generate-report, /api/ai/chat) powered by Gemini Pro to analyze log anomalies in natural language. Additionally, immutable audit log endpoints (/api/audit/logs, /api/audit/users/{userId}/history) allow security teams to verify hash-chain integrity.',
+                bullets: [
+                  { label: 'Interactive API Explorer', desc: 'Built-in sandbox with Bearer token authentication testing controls.' },
+                  { label: 'Severity & Threat Monitoring', desc: 'Detailed endpoint schemas for retrieving threat classification logs.' },
+                  { label: 'Threat Timeline & Charts', desc: 'Historical anomaly dataset queries feeding visual analytics dashboards.' },
+                  { label: 'AI Incident Analysis', desc: 'Context-aware Gemini model endpoints for deep incident explanations.' }
+                ],
+                techChips: ['OpenAPI 3.0', 'Swagger UI', 'Gemini Pro API', 'RAG Engine', 'REST API']
+              },
+              {
+                id: 'notifications',
+                tag: '04 / REAL-TIME ALERTS',
+                title: 'Notification Center',
+                image: '/projects/syvora/notifications.png',
+                badge: 'Instant Alerts',
+                badgeColor: '#ef4444',
+                explanation: 'The Notification Center delivers real-time security alerts directly to administrators via Server-Sent Events (SSE). It immediately highlights high-priority threat events—such as blocked SQL injection attempts, abnormal login frequency spikes, and AI-generated incident reports—with clear visual severity color coding (Critical Red, Warning Yellow, System Green).',
+                bullets: [
+                  { label: 'Real-Time Alerts', desc: 'Pushes instant notifications as security filters intercept attacks.' },
+                  { label: 'Security Notifications', desc: 'Alerts analysts whenever SQL injections or XSS payloads are dropped.' },
+                  { label: 'Abnormal Login Detection', desc: 'Flags suspicious authentication patterns and credential stuffing attempts.' },
+                  { label: 'AI Incident Reports', desc: 'Notifies teams when the Gemini RAG pipeline completes a threat analysis.' }
+                ],
+                techChips: ['SSE Stream', 'Spring Events', 'Notification Engine', 'Real-Time Telemetry']
+              },
+              {
+                id: 'activity',
+                tag: '05 / AUDIT & TRANSACTION LOGS',
+                title: 'Activity Analytics',
+                image: '/projects/syvora/activity.png',
+                badge: 'Audit Tracking',
+                badgeColor: '#06b6d4',
+                explanation: 'The Activity Analytics module provides a comprehensive audit trail of platform transaction events. It tracks total actions logged (54 platform events), failed transaction rates (0.0%), and plots an activity timeline curve over time. An Action Distribution bar chart breaks down operations into User Logout, User Login, and User Register events, maintaining tamper-evident audit transparency.',
+                bullets: [
+                  { label: 'User Activity Tracking', desc: 'Full transactional recording of every database write and API invocation.' },
+                  { label: 'API Usage Analytics', desc: 'Monitors overall failure rates and transaction throughput across services.' },
+                  { label: 'Action Distribution', desc: 'Visual bar charts categorizing user login, logout, and registration actions.' },
+                  { label: 'Audit Log Tracking', desc: 'Displays the latest user security operations with exact timestamp details.' }
+                ],
+                techChips: ['PostgreSQL', 'SHA-256 Ledger', 'Audit Chain', 'Transaction Metrics']
+              }
+            ].map((item, idx) => {
+              const isEven = idx % 2 === 0;
+              return (
+                <div
+                  key={item.id}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1.1fr 0.9fr',
+                    gap: '48px',
+                    alignItems: 'center'
+                  }}
+                  className="showcase-grid"
+                >
+                  {/* Screenshot Image Container (Alternates desktop layout) */}
+                  <motion.div
+                    whileHover={{ y: -6, scale: 1.01 }}
+                    transition={{ duration: 0.25 }}
+                    onClick={() => setActiveScreenshot({
+                      title: item.title,
+                      image: item.image,
+                      tag: item.tag,
+                      explanation: item.explanation
+                    })}
+                    style={{
+                      order: isEven ? 1 : 2,
+                      cursor: 'pointer',
+                      position: 'relative'
+                    }}
+                    className="showcase-img-wrap"
+                  >
+                    {/* Dark Browser Frame Mockup */}
+                    <div style={{
+                      background: '#18181b',
+                      border: '1px solid rgba(255, 255, 255, 0.08)',
+                      borderRadius: '16px',
+                      overflow: 'hidden',
+                      boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)'
+                    }}>
+                      {/* Browser Header Bar */}
+                      <div style={{
+                        height: '38px',
+                        background: '#09090b',
+                        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                        padding: '0 16px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between'
+                      }}>
+                        <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }} />
+                          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
+                          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />
+                        </div>
+                        <div style={{
+                          fontSize: '11px',
+                          color: '#71717a',
+                          fontFamily: 'var(--font-mono)',
+                          background: 'rgba(255, 255, 255, 0.03)',
+                          border: '1px solid rgba(255, 255, 255, 0.05)',
+                          padding: '2px 12px',
+                          borderRadius: '6px'
+                        }}>
+                          syvora.app / {item.id}
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: '#60a5fa', fontFamily: 'var(--font-mono)' }}>
+                          <Maximize2 size={12} />
+                          <span>Enlarge</span>
+                        </div>
                       </div>
-                      <div style={{ width: '30px', height: '3px', background: 'rgba(255,255,255,0.08)', borderRadius: '1px' }} />
-                    </div>
-                    <div style={{ display: 'flex', gap: '6px', flex: 1 }}>
-                      <div style={{ width: '24px', background: 'rgba(255,255,255,0.03)', borderRadius: '3px' }} />
-                      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                        <div style={{ width: '80%', height: '5px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px' }} />
-                        <div style={{ width: '50%', height: '4px', background: 'rgba(255,255,255,0.04)', borderRadius: '2px' }} />
-                        <div style={{ flex: 1, border: '1px dashed rgba(255,255,255,0.05)', borderRadius: '3px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <span style={{ fontSize: '8px', color: '#52525b', fontFamily: 'var(--font-mono)' }}>MOCK_VIEW</span>
+
+                      {/* Actual Screenshot Image */}
+                      <div style={{ position: 'relative', overflow: 'hidden', background: '#09090b' }}>
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          style={{
+                            width: '100%',
+                            height: 'auto',
+                            display: 'block',
+                            transition: 'transform 0.3s ease'
+                          }}
+                        />
+                        {/* Hover Overlay Hint */}
+                        <div style={{
+                          position: 'absolute',
+                          inset: 0,
+                          background: 'rgba(9, 9, 11, 0.35)',
+                          backdropFilter: 'blur(2px)',
+                          opacity: 0,
+                          transition: 'opacity 0.25s ease',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center'
+                        }} className="img-hover-overlay">
+                          <span style={{
+                            fontSize: '12px',
+                            fontWeight: 700,
+                            color: '#fff',
+                            background: 'rgba(24, 24, 27, 0.95)',
+                            border: '1px solid rgba(255, 255, 255, 0.15)',
+                            padding: '10px 20px',
+                            borderRadius: '99px',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+                            fontFamily: 'var(--font-mono)'
+                          }}>
+                            <Maximize2 size={13} /> Click to Enlarge
+                          </span>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                </div>
+                  {/* Text Explanation Column */}
+                  <div style={{ order: isEven ? 2 : 1 }} className="showcase-text-wrap">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                      <span style={{
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        color: item.badgeColor,
+                        fontFamily: 'var(--font-mono)',
+                        letterSpacing: '0.1em'
+                      }}>
+                        {item.tag}
+                      </span>
+                      <span style={{
+                        fontSize: '10px',
+                        fontWeight: 700,
+                        color: item.badgeColor,
+                        background: `${item.badgeColor}15`,
+                        border: `1px solid ${item.badgeColor}30`,
+                        padding: '2px 8px',
+                        borderRadius: '4px',
+                        fontFamily: 'var(--font-mono)'
+                      }}>
+                        {item.badge}
+                      </span>
+                    </div>
 
-                <div style={{ padding: '16px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 600, color: '#3b82f6', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>
-                      {s.type}
-                    </span>
-                    <ExternalLink size={10} className="text-zinc-600" />
+                    <h4 style={{ fontSize: '26px', fontWeight: 900, color: '#f4f4f5', marginBottom: '14px', lineHeight: 1.25 }}>
+                      {item.title}
+                    </h4>
+
+                    <p style={{ fontSize: '14.5px', color: '#94a3b8', lineHeight: 1.65, marginBottom: '24px' }}>
+                      {item.explanation}
+                    </p>
+
+                    {/* Bullet Points */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '24px' }}>
+                      {item.bullets.map((bullet, bIdx) => (
+                        <div key={bIdx} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                          <CheckCircle2 size={16} style={{ color: item.badgeColor, flexShrink: 0, marginTop: '3px' }} />
+                          <div>
+                            <span style={{ fontSize: '13px', fontWeight: 700, color: '#e4e4e7' }}>{bullet.label}: </span>
+                            <span style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>{bullet.desc}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Tech Chips */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {item.techChips.map((tech) => (
+                        <span key={tech} style={{
+                          fontSize: '11px',
+                          fontWeight: 600,
+                          color: '#a1a1aa',
+                          background: 'rgba(255, 255, 255, 0.02)',
+                          border: '1px solid rgba(255, 255, 255, 0.06)',
+                          padding: '4px 10px',
+                          borderRadius: '6px',
+                          fontFamily: 'var(--font-mono)'
+                        }}>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <h4 style={{ fontSize: '13px', fontWeight: 700, color: '#e4e4e7', marginTop: '6px' }}>{s.title}</h4>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
+
         </div>
       </section>
 
-      {/* Lightbox for Mock Screenshots */}
+      {/* Lightbox for Full-Size Screenshot Modal */}
       <AnimatePresence>
         {activeScreenshot && (
           <motion.div
@@ -2311,9 +2514,9 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
             style={{
               position: 'fixed',
               inset: 0,
-              background: 'rgba(9, 9, 11, 0.9)',
-              backdropFilter: 'blur(8px)',
-              zIndex: 999,
+              background: 'rgba(9, 9, 11, 0.94)',
+              backdropFilter: 'blur(12px)',
+              zIndex: 9999,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -2321,48 +2524,89 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
             }}
           >
             <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.95 }}
+              initial={{ scale: 0.95, y: 10 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 10 }}
               onClick={(e) => e.stopPropagation()}
               style={{
                 width: '100%',
-                maxWidth: '680px',
+                maxWidth: '1200px',
+                maxHeight: '92vh',
                 background: '#18181b',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '16px',
-                padding: '32px',
-                boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                borderRadius: '20px',
+                overflow: 'hidden',
+                boxShadow: '0 30px 60px -12px rgba(0,0,0,0.7)',
                 display: 'flex',
-                flexDirection: 'column',
-                gap: '16px'
+                flexDirection: 'column'
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <h4 style={{ fontSize: '16px', fontWeight: 700, color: '#fff' }}>{activeScreenshot}</h4>
+              {/* Header */}
+              <div style={{
+                padding: '18px 28px',
+                background: '#09090b',
+                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center'
+              }}>
+                <div>
+                  <span style={{ fontSize: '10px', fontWeight: 700, color: '#3b82f6', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
+                    {typeof activeScreenshot === 'object' ? activeScreenshot.tag : 'SYSTEM SCREENSHOT'}
+                  </span>
+                  <h4 style={{ fontSize: '18px', fontWeight: 800, color: '#fff', margin: 0 }}>
+                    {typeof activeScreenshot === 'object' ? activeScreenshot.title : activeScreenshot}
+                  </h4>
+                </div>
                 <button
                   onClick={() => setActiveScreenshot(null)}
-                  style={{ background: 'none', border: 'none', color: '#a1a1aa', cursor: 'pointer', fontSize: '12px', fontFamily: 'var(--font-mono)' }}
+                  style={{
+                    background: 'rgba(255, 255, 255, 0.05)',
+                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                    borderRadius: '8px',
+                    color: '#e4e4e7',
+                    padding: '8px 16px',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    fontFamily: 'var(--font-mono)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px'
+                  }}
                 >
-                  [ ESCAPE ]
+                  <X size={14} /> ESCAPE
                 </button>
               </div>
+
+              {/* Body: Full Screen Image View */}
               <div style={{
-                height: '280px',
-                border: '1px dashed rgba(255, 255, 255, 0.1)',
-                borderRadius: '8px',
+                flex: 1,
+                overflowY: 'auto',
+                padding: '24px',
                 background: '#09090b',
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#52525b',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '12px'
+                alignItems: 'center'
               }}>
-                <Play size={24} className="text-zinc-700 mb-2" />
-                <span>[ SCREENSHOT PLACEHOLDER ]</span>
-                <span style={{ fontSize: '10px', color: '#3f3f46', marginTop: '4px' }}>Actual screen rendering deferred in portfolio mock-up mode</span>
+                {typeof activeScreenshot === 'object' && activeScreenshot.image && (
+                  <img
+                    src={activeScreenshot.image}
+                    alt={activeScreenshot.title}
+                    style={{
+                      maxWidth: '100%',
+                      height: 'auto',
+                      borderRadius: '12px',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+                    }}
+                  />
+                )}
+                {typeof activeScreenshot === 'object' && activeScreenshot.explanation && (
+                  <p style={{ fontSize: '13.5px', color: '#94a3b8', marginTop: '20px', textAlign: 'center', maxWidth: '800px', lineHeight: 1.6 }}>
+                    {activeScreenshot.explanation}
+                  </p>
+                )}
               </div>
             </motion.div>
           </motion.div>
@@ -2651,10 +2895,16 @@ export function ZeroTrustPlatformDetail({ project }: { project: Project }) {
 
       {/* Responsive adjustments styling */}
       <style>{`
+        .showcase-img-wrap:hover .img-hover-overlay {
+          opacity: 1 !important;
+        }
         @media (max-width: 900px) {
           .hero-grid { grid-template-columns: 1fr !important; }
           .github-grid { grid-template-columns: 1fr !important; }
           .hidden-mobile { display: none !important; }
+          .showcase-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+          .showcase-img-wrap { order: 1 !important; }
+          .showcase-text-wrap { order: 2 !important; }
         }
       `}</style>
 
